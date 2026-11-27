@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Museo Aeronáutico de Maracay | Cnel. (Av.) Luís Hernán Paredes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    // Aplicar el tema antes de que cargue la página para evitar parpadeo
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('museo-tema'); } catch (e) {}
+      var dark = saved ? saved === 'dark'
+        : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Botón flotante de modo oscuro -->
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar modo oscuro" title="Cambiar modo oscuro">
+    <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20">
+      <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>
+    </svg>
+    <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+  </button>
+
+  <!-- ============================================
+       HEADER
+       ============================================ -->
+  <header class="header">
+    <div class="header__top">
+      <img class="header__emblem" src="img/escudo-museo.jpg" alt="Emblema del Museo Aeronáutico Cnel. (Av.) Luís Hernán Paredes">
+    </div>
+    <h1 class="header__title">Museo Aeronáutico</h1>
+    <p class="header__subtitle">Cnel. (Av.) Luís Hernán Paredes</p>
+    <p class="header__location">Un viaje por la historia de la aviación militar<br>Maracay, Estado Aragua — ¡Donde nació la aviación venezolana!</p>
+    <p class="header__tagline">Ven a conocer donde Venezuela<br>aprendió a volar ✈️🇻🇪</p>
+  </header>
+
+  <!-- ============================================
+       ALMA HISTÓRICA & DATOS DESTACADOS
+       ============================================ -->
+  <section class="section alma" id="alma">
+    <span class="section__label">Patrimonio Histórico</span>
+    <h2 class="section__title">Un Museo con Alma Histórica</h2>
+    <p class="section__desc">
+      El Museo Aeronáutico no es un museo cualquiera: funciona dentro del <strong>primer hangar construido en Venezuela (1920)</strong>, una joya arquitectónica de madera conservada tal como fue erigida por el arquitecto Guillermo Salas en solo 3,5 meses.
+    </p>
+
+    <!-- 5 Títulos Patrimoniales -->
+    <div class="patrimonio-box">
+      <h3 class="patrimonio-box__title">5 Títulos Patrimoniales</h3>
+      <div class="patrimonio-tags">
+        <span class="patrimonio-tag">Monumento Nacional</span>
+        <span class="patrimonio-tag">Patrimonio Cultural</span>
+        <span class="patrimonio-tag">Patrimonio Arquitectónico</span>
+        <span class="patrimonio-tag">Patrimonio Museístico</span>
+        <span class="patrimonio-tag">Plaza Monumento Nacional</span>
+      </div>
+    </div>
+
+    <!-- Estadísticas clave -->
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__number">56</span>
+        <span class="stat__label">Aeronaves en exposición<br><small>(3º en Latinoamérica)</small></span>
+      </div>
+      <div class="stat">
+        <span class="stat__number">1º</span>
+        <span class="stat__label">Museo de la región en exhibir un F-16</span>
+      </div>
+      <div class="stat">
+        <span class="stat__number">100+</span>
+        <span class="stat__label">Años de historia aeronáutica</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GALERÍA — Recorre el Museo (Window Carousel con Cover Flow 3D)
+       ============================================ -->
+  <section class="section galeria" id="galeria">
+    <span class="section__label">Espacios</span>
+    <h2 class="section__title">Recorre el Museo</h2>
+    <p class="section__desc">Desliza para explorar los espacios y piezas emblemáticas de nuestra colección.</p>
+
+    <div class="window-carousel" id="windowCarousel">
+      <div class="wc-slide">
+        <img src="img/hangar-fachada.jpg" alt="Fachada del Hangar Histórico de Madera 1920" draggable="false">
+        <span class="wc-slide__label">Hangar de Madera (1920)</span>
+      </div>
+      <div class="wc-slide">
+        <img src="img/f16-fighting-falcon.jpg" alt="F-16 Fighting Falcon FAV" draggable="false">
+        <span class="wc-slide__label">F-16 Fighting Falcon</span>
+      </div>
+      <div class="wc-slide">
+        <img src="img/monumento-gomez.jpg" alt="Plaza Monumento al Aviador" draggable="false">
+        <span class="wc-slide__label">Plaza Monumento al Aviador</span>
+      </div>
+      <div class="wc-slide">
+        <img src="img/caudron-g3.jpg" alt="Caudron G-3 Francés" draggable="false">
+        <span class="wc-slide__label">Caudron G-3 (Primer avión)</span>
+      </div>
+      <div class="wc-slide">
+        <img src="img/douglas-dc3.jpg" alt="Douglas DC-3 Aeropostal" draggable="false">
+        <span class="wc-slide__label">Douglas DC-3 Aeropostal</span>
+      </div>
+      <div class="wc-slide">
+        <img src="img/rand-robinson-kr2s.jpg" alt="KR-2S Avión en vuelo" draggable="false">
+        <span class="wc-slide__label">KR-2S (Operativo de vuelo)</span>
+      </div>
+    </div>
+    <p class="wc-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Desliza horizontalmente
+    </p>
+  </section>
+
+  <!-- ============================================
+       AERONAVES — Las Estrellas del Museo (Window Carousel)
+       ============================================ -->
+  <section class="section aeronaves" id="aeronaves">
+    <span class="section__label">Colección Militar</span>
+    <h2 class="section__title">Las Estrellas del Museo</h2>
+    <p class="section__desc">Desliza con el dedo para descubrir las aeronaves más emblemáticas de la aviación militar venezolana con sus fichas técnicas y datos curiosos.</p>
+
+    <div class="carousel">
+      <div class="carousel__track" id="carouselTrack">
+
+        <!-- 01: F-16 FIGHTING FALCON -->
+        <div class="carousel__card">
+          <div class="card__image wc-card-window">
+            <img class="wc-card-window__img" src="img/f16-fighting-falcon.jpg" alt="F-16 Fighting Falcon en el Museo Aeronáutico" draggable="false">
+            <div class="card__window-overlay"></div>
+            <span class="card__number">01</span>
+            <span class="card__badge">La Joya de la Corona</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">F-16 Fighting Falcon</h3>
+            <span class="card__type">Caza supersónico polivalente</span>
+            <div class="card__specs">
+              <div class="spec">
+                <span class="spec__label">Llegada</span>
+                <span class="spec__value">1983 (1º en LatAm)</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Motor</span>
+                <span class="spec__value">Pratt & Whitney F100</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Vel. máx.</span>
+                <span class="spec__value">2.172 km/h (Mach 2.05)</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Cantidad</span>
+                <span class="spec__value">24 aeronaves (R. Reagan)</span>
+              </div>
+            </div>
+            <p class="card__history">Venezuela fue el primer país de Latinoamérica en adquirir el F-16. Reconocidos mundialmente por su desempeño en ejercicios militares internacionales como Red Flag (EE.UU.) y CRUZEX (Brasil).</p>
+            <div class="card__curiosity">
+              <strong>💡 Dato curioso:</strong> Sus pilotos de combate venezolanos son considerados temibles y altamente respetados a nivel mundial.
+            </div>
+          </div>
+        </div>
+
+        <!-- 02: DASSAULT MIRAGE 50 EV/DV -->
+        <div class="carousel__card">
+          <div class="card__image wc-card-window">
+            <img class="wc-card-window__img" src="img/mirage-50-ev.jpg" alt="Dassault Mirage 50 EV en el Museo Aeronáutico" draggable="false">
+            <div class="card__window-overlay"></div>
+            <span class="card__number">02</span>
+            <span class="card__badge">El Cazador Modernizado</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">Dassault Mirage 50 EV/DV</h3>
+            <span class="card__type">Caza interceptor supersónico</span>
+            <div class="card__specs">
+              <div class="spec">
+                <span class="spec__label">Origen</span>
+                <span class="spec__value">1971 / Mod. años 80</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Motor</span>
+                <span class="spec__value">SNECMA ATAR 9K-50</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Vel. máx.</span>
+                <span class="spec__value">2.350 km/h (Mach 2.2)</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Radar</span>
+                <span class="spec__value">Thomson-CSF Cyrano IV</span>
+              </div>
+            </div>
+            <p class="card__history">Nació para reemplazar a los viejos F-86K. Tuvo una modernización integral en los años 80 con aletas canard, radar Cyrano IV y sonda de reabastecimiento en vuelo que le otorgó alcance casi ilimitado.</p>
+            <div class="card__curiosity">
+              <strong>💡 Dato curioso:</strong> Incorporó el revolucionario sistema HOTAS (Hands On Throttle And Stick) para combatir sin soltar los controles de vuelo.
+            </div>
+          </div>
+        </div>
+
+        <!-- 03: BOEING STEARMAN PT-17 KAYDET -->
+        <div class="carousel__card">
+          <div class="card__image wc-card-window">
+            <img class="wc-card-window__img" src="img/stearman-pt17.jpg" alt="Boeing Stearman PT-17 Kaydet en el Museo Aeronáutico" draggable="false">
+            <div class="card__window-overlay"></div>
+            <span class="card__number">03</span>
+            <span class="card__badge">El Abuelo Amarillo</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">Boeing Stearman PT-17 "Kaydet"</h3>
+            <span class="card__type">Biplano de entrenamiento primario</span>
+            <div class="card__specs">
+              <div class="spec">
+                <span class="spec__label">Época</span>
+                <span class="spec__value">Años 30 – 1945</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Motor</span>
+                <span class="spec__value">Continental R-670</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Vel. máx.</span>
+                <span class="spec__value">199 km/h</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Producción</span>
+                <span class="spec__value">10.346+ ejemplares</span>
+              </div>
+            </div>
+            <p class="card__history">El biplano más recordado de la aviación militar. El ejemplar exhibido en color amarillo perteneció al célebre "Escuadrón Legendario" (1981-1993), forjando a cientos de aviadores militares.</p>
+            <div class="card__curiosity">
+              <strong>💡 Dato curioso:</strong> Tras la Segunda Guerra Mundial, miles de estos aviones fueron adquiridos en el mercado civil para fumigación agrícola y acrobacias aéreas.
+            </div>
+          </div>
+        </div>
+
+        <!-- 04: FAIRCHILD PT-19 CORNELL -->
+        <div class="carousel__card">
+          <div class="card__image wc-card-window">
+            <img class="wc-card-window__img" src="img/fairchild-pt19.jpg" alt="Fairchild PT-19 Cornell en el Museo Aeronáutico" draggable="false">
+            <div class="card__window-overlay"></div>
+            <span class="card__number">04</span>
+            <span class="card__badge">El Avión de Dos Banderas</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">Fairchild PT-19 "Cornell"</h3>
+            <span class="card__type">Entrenador elemental monoplano</span>
+            <div class="card__specs">
+              <div class="spec">
+                <span class="spec__label">Año</span>
+                <span class="spec__value">1941 (Lend-Lease)</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Motor</span>
+                <span class="spec__value">Ranger L-440-3</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Vel. máx.</span>
+                <span class="spec__value">181 km/h</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Donación</span>
+                <span class="spec__value">MUSAL Brasil (1994)</span>
+              </div>
+            </div>
+            <p class="card__history">Adquirido originalmente bajo el Acuerdo de Préstamo y Arriendo con Estados Unidos en 1941. Esta histórica aeronave fue donada con honores por el Museo Aeroespacial de Brasil (MUSAL) en 1994.</p>
+            <div class="card__curiosity">
+              <strong>💡 Dato curioso:</strong> Está pintado con dos esquemas distintos: el costado izquierdo luce la librea de la Fuerza Aérea Brasileña y el derecho la de la Fuerza Aérea Venezolana.
+            </div>
+          </div>
+        </div>
+
+        <!-- 05: CF-5 (VF-5) FREEDOM FIGHTER -->
+        <div class="carousel__card">
+          <div class="card__image wc-card-window">
+            <img class="wc-card-window__img" src="img/cf5-vf5.jpg" alt="Canadair CF-5 VF-5 en el Museo Aeronáutico" draggable="false">
+            <div class="card__window-overlay"></div>
+            <span class="card__number">05</span>
+            <span class="card__badge">El Guerrero de la Corbeta Caldas</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">CF-5 (VF-5) Freedom Fighter</h3>
+            <span class="card__type">Caza táctico y ataque ligero</span>
+            <div class="card__specs">
+              <div class="spec">
+                <span class="spec__label">Llegada</span>
+                <span class="spec__value">1972 (Canadá)</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Motor</span>
+                <span class="spec__value">2× GE J85-GE-15</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Vel. máx.</span>
+                <span class="spec__value">1.575 km/h (Mach 1.3)</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Proyecto</span>
+                <span class="spec__value">Grifo ($30 Millones)</span>
+              </div>
+            </div>
+            <p class="card__history">Llegó en 1972 para relevar a los Venom y F-86F. Tuvo un rol decisivo en la defensa de la soberanía nacional durante la crisis del Golfo de Venezuela con la Corbeta colombiana Caldas en agosto de 1987.</p>
+            <div class="card__curiosity">
+              <strong>💡 Dato curioso:</strong> Formó a las generaciones de pilotos que luego volaron los Mirage 50 y F-16. Tras su retiro, su misión fue asumida por el L-15 Falcon.
+            </div>
+          </div>
+        </div>
+
+        <!-- 06: NORTH AMERICAN T-2D BUCKEYE -->
+        <div class="carousel__card">
+          <div class="card__image wc-card-window">
+            <img class="wc-card-window__img" src="img/t2d-buckeye.jpg" alt="North American T-2D Buckeye en el Museo Aeronáutico" draggable="false">
+            <div class="card__window-overlay"></div>
+            <span class="card__number">06</span>
+            <span class="card__badge">El Formador de Cazas</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">North American T-2D Buckeye</h3>
+            <span class="card__type">Entrenador avanzado a reacción</span>
+            <div class="card__specs">
+              <div class="spec">
+                <span class="spec__label">Año</span>
+                <span class="spec__value">1972</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Motor</span>
+                <span class="spec__value">2× GE J85-GE-4</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Vel. máx.</span>
+                <span class="spec__value">862 km/h</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Alcance</span>
+                <span class="spec__value">1.723 km</span>
+              </div>
+            </div>
+            <p class="card__history">Pilar del entrenamiento a reacción en Venezuela. Fue integrante estelar del famoso Grupo Acrobático "Las Águilas" durante los años 70, deleitando al país con maniobras de alta precisión.</p>
+            <div class="card__curiosity">
+              <strong>💡 Dato curioso:</strong> Su misión esencial en la academia era filtrar e instruir únicamente a pilotos con auténtica "vocación de caza".
+            </div>
+          </div>
+        </div>
+
+        <!-- 07: BEECHCRAFT D-18 "EXPEDITOR" -->
+        <div class="carousel__card">
+          <div class="card__image wc-card-window">
+            <img class="wc-card-window__img" src="img/beechcraft-d18.jpg" alt="Beechcraft D-18 Expeditor en el Museo Aeronáutico" draggable="false">
+            <div class="card__window-overlay"></div>
+            <span class="card__number">07</span>
+            <span class="card__badge">El Veterano de Carga</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">Beechcraft D-18 "Expeditor"</h3>
+            <span class="card__type">Transporte ligero y enlace militar</span>
+            <div class="card__specs">
+              <div class="spec">
+                <span class="spec__label">Servicio</span>
+                <span class="spec__value">1947 – Años 60</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Motor</span>
+                <span class="spec__value">2× P&W R-985 Wasp Jr.</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Vel. máx.</span>
+                <span class="spec__value">360 km/h</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Escuadrón</span>
+                <span class="spec__value">Escuadrón Legendario</span>
+              </div>
+            </div>
+            <p class="card__history">Caballo de batalla del transporte y reconocimiento fotográfico en el territorio nacional. Conectó bases remotas y fue pieza clave de la aviación militar durante casi dos décadas.</p>
+            <div class="card__curiosity">
+              <strong>💡 Dato curioso:</strong> Un modelo similar estableció en 1939 el récord histórico al volar la ruta Maracay – Miami en tan solo 6 horas.
+            </div>
+          </div>
+        </div>
+
+        <!-- 08: SUD SA 3160 ALOUETTE III -->
+        <div class="carousel__card">
+          <div class="card__image wc-card-window">
+            <img class="wc-card-window__img" src="img/alouette-iii.jpg" alt="Sud SA 3160 Alouette III en el Museo Aeronáutico" draggable="false">
+            <div class="card__window-overlay"></div>
+            <span class="card__number">08</span>
+            <span class="card__badge">El Helicóptero Pionero</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__name">Sud SA 3160 Alouette III</h3>
+            <span class="card__type">Helicóptero utilitario y de rescate</span>
+            <div class="card__specs">
+              <div class="spec">
+                <span class="spec__label">Llegada</span>
+                <span class="spec__value">Junio 1966 (20 uds)</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Motor</span>
+                <span class="spec__value">Turbomeca Artouste IIIB</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Vel. máx.</span>
+                <span class="spec__value">176 km/h</span>
+              </div>
+              <div class="spec">
+                <span class="spec__label">Armamento</span>
+                <span class="spec__value">Ametralladora M-60 (7.62 mm)</span>
+              </div>
+            </div>
+            <p class="card__history">El primer lote de 20 helicópteros llegó en junio de 1966 para sustituir a los veteranos Sikorsky S-55 y Bell 47-J, revolucionando las misiones de rescate, evacuación médica y transporte en áreas de difícil acceso.</p>
+            <div class="card__curiosity">
+              <strong>💡 Dato curioso:</strong> Estaba artillado con ametralladora M-60 calibre 7.62 mm para misiones de apoyo aéreo cercano y patrullaje de fronteras.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Controles: Puntos indicadores limpios y centrados -->
+      <div class="carousel__controls">
+        <div class="carousel__dots" id="carouselDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PLAZA MONUMENTO AL AVIADOR
+       ============================================ -->
+  <section class="section monumento" id="monumento">
+    <span class="section__label">Homenaje a los Héroes</span>
+    <h2 class="section__title">Plaza Monumento al Aviador</h2>
+    <p class="section__desc">Un espacio solemne y único en Venezuela que rinde tributo a los pioneros que entregaron su vida por la aviación nacional.</p>
+
+    <figure class="reveal-figure zoomable" data-zoom-src="img/monumento-gomez.jpg" data-zoom-caption="Estatua del Gral. Juan Vicente Gómez · Plaza Monumento al Aviador · Museo Aeronáutico de Maracay">
+      <img
+        class="revealing-image"
+        src="img/monumento-gomez.jpg"
+        alt="Estatua del General Juan Vicente Gómez en el Museo Aeronáutico"
+        loading="lazy"
+      >
+      <figcaption>Estatua del Gral. Juan Vicente Gómez (Manuel de la Fuente, 1995) · Toca para ampliar</figcaption>
+      <span class="zoom-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>
+      </span>
+    </figure>
+
+    <div class="monumento-cards">
+      <div class="monumento-card">
+        <div class="monumento-card__icon">🎖️</div>
+        <div>
+          <h4>Tte. Vicente Landaeta Gil y Sgto. Arturo Betancourt</h4>
+          <p>Primeros aviadores militares venezolanos fallecidos en cumplimiento del deber en accidente aéreo, honrados con veneración histórica.</p>
+        </div>
+      </div>
+
+      <div class="monumento-card">
+        <div class="monumento-card__icon">⚔️</div>
+        <div>
+          <h4>Carlos Meyer Baldó y Luis Camilo Ramírez Ribas</h4>
+          <p>Ases de la aviación venezolana que combatieron en los cielos europeos como héroes durante la Primera Guerra Mundial.</p>
+        </div>
+      </div>
+
+      <div class="monumento-card">
+        <div class="monumento-card__icon">🏛️</div>
+        <div>
+          <h4>Estatua Única del General Juan Vicente Gómez</h4>
+          <p>Reconocido como el padre de la aviación militar venezolana al fundar la Escuela en 1920. La magistral escultura, obra de Manuel de la Fuente y donada por la Gobernación de Aragua en 1995, constituye el único monumento al general en todo el territorio venezolano.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       HISTORIA — Línea de tiempo
+       ============================================ -->
+  <section class="section historia" id="historia">
+    <span class="section__label">Cronología</span>
+    <h2 class="section__title">Patrimonio de la Aviación</h2>
+
+    <figure class="reveal-figure">
+      <img
+        class="revealing-image"
+        src="img/hangar-fachada.jpg"
+        alt="Fachada del hangar histórico de madera construido en 1920"
+        loading="lazy"
+      >
+      <figcaption>El primer hangar construido en Venezuela (1920)</figcaption>
+    </figure>
+
+    <div class="timeline">
+      <div class="timeline__item">
+        <span class="timeline__year">1920</span>
+        <h3 class="timeline__heading">Cuna de la Aviación Militar</h3>
+        <p class="timeline__text">El arquitecto Guillermo Salas construye en solo 3,5 meses el hangar original de madera con vigas Howell y zinc alemán. El 10 de diciembre se firma el acta de instalación de la primera Escuela de Aviación Militar de Venezuela en este mismo terreno.</p>
+      </div>
+
+      <div class="timeline__item">
+        <span class="timeline__year">1963</span>
+        <h3 class="timeline__heading">Fundación del Museo</h3>
+        <p class="timeline__text">Por iniciativa visionaria del Cnel. (Av.) Luís Hernán Paredes, se aprueba la creación del museo en el antiguo Aeropuerto Florencio Gómez. El 10 de diciembre de 1963 es inaugurado oficialmente por el presidente Rómulo Betancourt.</p>
+      </div>
+
+      <figure class="reveal-figure">
+        <img
+          class="revealing-image"
+          src="img/caudron-g3.jpg"
+          alt="Caudron G-3 restaurado en el museo"
+          loading="lazy"
+        >
+        <figcaption>Caudron G-3: los primeros tres aviones de Venezuela</figcaption>
+      </figure>
+
+      <div class="timeline__item">
+        <span class="timeline__year">1983</span>
+        <h3 class="timeline__heading">Era Supersónica y F-16</h3>
+        <p class="timeline__text">Venezuela hace historia al convertirse en el primer país latinoamericano en operar el F-16 Fighting Falcon y cazas Mirage 50 modernizados, ejemplares que hoy engalanan la colección permanente del museo.</p>
+      </div>
+
+      <div class="timeline__item">
+        <span class="timeline__year">Hoy</span>
+        <h3 class="timeline__heading">5 Títulos Patrimoniales y 56 Aeronaves</h3>
+        <p class="timeline__text">Con 56 aeronaves y miles de piezas históricas, el museo es el tercero más grande de toda Latinoamérica, consolidándose como Monumento Histórico Nacional y custodio del orgullo aéreo venezolano.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ¿SABÍAS QUE...? (Curiosidades Históricas)
+       ============================================ -->
+  <section class="section sabias-que" id="sabias-que">
+    <span class="section__label">Curiosidades</span>
+    <h2 class="section__title">🧭 ¿Sabías que...?</h2>
+    <p class="section__desc">Secretos y anécdotas que hacen único al Museo Aeronáutico de Maracay.</p>
+
+    <div class="curiosidades-grid">
+      <div class="curiosidad-item">
+        <span class="curiosidad-item__num">01</span>
+        <div>
+          <h4>El Hangar de los Caudron G-3</h4>
+          <p>El hangar de madera fue adquirido en Europa en 1920 específicamente para albergar los tres primeros aviones militares de la patria: los biplanos franceses Caudron G-3.</p>
+        </div>
+      </div>
+
+      <div class="curiosidad-item">
+        <span class="curiosidad-item__num">02</span>
+        <div>
+          <h4>El Único Avión de la Colección que Vuela</h4>
+          <p>El museo alberga el <strong>KR-2S</strong>, construido artesanalmente por el Capitán de Navío Miguel Franchi (primer vuelo el 5 de diciembre de 2004). Es el único avión de toda la exhibición 100% operativo de vuelo.</p>
+        </div>
+      </div>
+
+      <div class="curiosidad-item">
+        <span class="curiosidad-item__num">03</span>
+        <div>
+          <h4>El C-47 y la Antorcha Olímpica (1963)</h4>
+          <p>El Douglas C-47 "Skytrain" en exhibición voló a Cali, Colombia en 1963 portando la antorcha simbólica de los X Juegos Olímpicos Bolivarianos.</p>
+        </div>
+      </div>
+
+      <div class="curiosidad-item">
+        <span class="curiosidad-item__num">04</span>
+        <div>
+          <h4>El DC-3 de Aeropostal (1934)</h4>
+          <p>El legendario Douglas DC-3 (matrícula YV-C-AKE) rinde homenaje a la pionera Línea Aeropostal Venezolana, fundada originalmente en 1934 tras la nacionalización de la Compagnie Générale Aéropostale.</p>
+        </div>
+      </div>
+
+      <div class="curiosidad-item">
+        <span class="curiosidad-item__num">05</span>
+        <div>
+          <h4>Cuna de la Aviación Venezolana</h4>
+          <p>Desde el 10 de diciembre de 1920, Maracay ostenta con orgullo el título de "Cuna de la Aviación Venezolana", siendo el primer campo militar y civil de despegue en el país.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       INFORMACIÓN DE VISITA
+       ============================================ -->
+  <section class="section visita" id="visita">
+    <span class="section__label">Planifica</span>
+    <h2 class="section__title">Información de Visita</h2>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <h3 class="info-card__title">Horarios de Apertura</h3>
+        <div class="info-card__content">
+          <div class="schedule-row">
+            <span>Lunes a Domingo</span>
+            <strong>8:30 AM – 4:00 PM</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <h3 class="info-card__title">Ubicación y Acceso</h3>
+        <div class="info-card__content">
+          <p class="location-text">
+            <strong>Museo Aeronáutico "Cnel. (Av.) Luís Hernán Paredes"</strong><br>
+            Av. Las Delicias cruce con Av. 19 de Abril<br>
+            (Antiguo Aeropuerto Florencio Gómez / Base Logística Aragua, al lado de la Escuela Básica Militar Libertador)<br>
+            Maracay, Estado Aragua · Venezuela
+          </p>
+          <div class="map-container">
+            <iframe
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-67.6050%2C10.2450%2C-67.5840%2C10.2600&layer=mapnik&marker=10.25264%2C-67.59444"
+              width="100%"
+              height="200"
+              style="border:0; border-radius: 12px;"
+              loading="lazy"
+              title="Mapa del Museo Aeronáutico Coronel Luis Hernán Paredes">
+            </iframe>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Museo+Aeronautico+Coronel+Luis+Hernan+Paredes+Maracay" target="_blank" class="map-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/>
+            </svg>
+            Abrir en Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PREGUNTAS FRECUENTES
+       ============================================ -->
+  <section class="section faq" id="faq">
+    <span class="section__label">Ayuda</span>
+    <h2 class="section__title">Preguntas Frecuentes</h2>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-item__question">
+          <span>¿Cuántas aeronaves hay en exhibición?</span>
+          <svg class="faq-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="faq-item__answer">El museo cuenta con 56 aeronaves en exposición estática, lo que lo sitúa como el tercer museo con mayor cantidad de aeronaves de toda Latinoamérica (solo por detrás de los museos aeroespaciales de Brasil y Argentina).</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-item__question">
+          <span>¿Se puede fotografiar dentro del museo?</span>
+          <svg class="faq-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="faq-item__answer">Sí, está totalmente permitida la fotografía y video para uso personal y familiar en todas las áreas de hangares y patios al aire libre.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-item__question">
+          <span>¿Hay estacionamiento disponible?</span>
+          <svg class="faq-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="faq-item__answer">Sí, el museo dispone de estacionamiento gratuito con acceso vigilado por la entrada de la Av. 19 de Abril para vehículos particulares y autobuses.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-item__question">
+          <span>¿Por qué es Monumento Histórico Nacional?</span>
+          <svg class="faq-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="faq-item__answer">Ostenta 5 títulos patrimoniales (Nacional, Cultural, Arquitectónico, Museístico y Plaza Monumento Nacional) debido a que su hangar de madera de 1920 es el primer hangar erigido en Venezuela y el sitio exacto donde se firmó el acta de nacimiento de la Aviación Militar Venezolana.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <img class="footer__emblem" src="img/escudo-museo.jpg" alt="Emblema del Museo Aeronáutico Cnel. (Av.) Luís Hernán Paredes">
+    <p class="footer__text">Museo Aeronáutico "Cnel. (Av.) Luís Hernán Paredes"<br>Av. Las Delicias c/c Av. 19 de Abril · Maracay, Estado Aragua</p>
+    <p class="footer__tagline">Ven a conocer donde Venezuela aprendió a volar ✈️🇻🇪</p>
+    <p class="footer__copy">&copy; 2026 Museo Aeronáutico de Maracay. Patrimonio Histórico y Cultural de Venezuela.</p>
+  </footer>
+
+  <!-- ============================================
+       NAVEGACIÓN INFERIOR FIJA
+       ============================================ -->
+  <nav class="bottom-nav">
+    <a href="#alma" class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Museo</span>
+    </a>
+    <a href="#galeria" class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="M21 15l-5-5L5 21"/>
+      </svg>
+      <span>Espacios</span>
+    </a>
+    <a href="#aeronaves" class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+      </svg>
+      <span>Aviones</span>
+    </a>
+    <a href="#monumento" class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <span>Plaza</span>
+    </a>
+    <a href="#visita" class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span>Visita</span>
+    </a>
+  </nav>
+
+  <!-- ============================================
+       VISOR DE IMÁGENES A PANTALLA COMPLETA
+       ============================================ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>
+    <button class="lightbox__close" id="lightboxClose" aria-label="Cerrar imagen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
