@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f2e4f">
+  <meta name="description" content="Museo Aeronáutico Cnel. (Av.) Luís Hernán Paredes, Maracay: 56 aeronaves, hangar de 1920, Plaza Monumento al Aviador y la historia de la aviación militar venezolana.">
   <title>Museo Aeronáutico de Maracay | Cnel. (Av.) Luís Hernán Paredes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +19,7 @@
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     })();
   </script>
+  <link rel="icon" type="image/jpeg" href="img/escudo-museo.jpg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,7 +40,7 @@
        ============================================ -->
   <header class="header">
     <div class="header__top">
-      <img class="header__emblem" src="img/escudo-museo.jpg" alt="Emblema del Museo Aeronáutico Cnel. (Av.) Luís Hernán Paredes">
+      <img decoding="async" class="header__emblem" src="img/escudo-museo.jpg" alt="Emblema del Museo Aeronáutico Cnel. (Av.) Luís Hernán Paredes">
     </div>
     <h1 class="header__title">Museo Aeronáutico</h1>
     <p class="header__subtitle">Cnel. (Av.) Luís Hernán Paredes</p>
@@ -52,17 +55,20 @@
     <span class="section__label">Patrimonio Histórico</span>
     <h2 class="section__title">Un Museo con Alma Histórica</h2>
     <p class="section__desc">
-      El Museo Aeronáutico no es un museo cualquiera: funciona dentro del <strong>primer hangar construido en Venezuela (1920)</strong>, una joya arquitectónica de madera conservada tal como fue erigida por el arquitecto Guillermo Salas en solo 3,5 meses.
+      El Museo Aeronáutico de la Aviación funciona dentro del <strong>primer hangar construido en Venezuela (1920)</strong>, una joya arquitectónica de madera conservada tal como fue erigida por el arquitecto <strong>Guillermo Salas</strong> —conocido familiarmente como “Mimito”— en un tiempo récord de <strong>3,5 meses</strong>.
+    </p>
+    <p class="section__desc">
+      Fue fundado el <strong>10 de diciembre de 1963</strong> e inaugurado por el presidente <strong>Rómulo Betancourt</strong>, según la Resolución N.º A-183 del Ministerio de la Defensa. Está levantado sobre el <strong>primer campo de aviación militar del país</strong>: aquí se firmó, el 10 de diciembre de 1920, el acta de instalación de la Escuela de Aviación Militar.
     </p>
 
     <!-- 5 Títulos Patrimoniales -->
     <div class="patrimonio-box">
       <h3 class="patrimonio-box__title">5 Títulos Patrimoniales</h3>
       <div class="patrimonio-tags">
-        <span class="patrimonio-tag">Monumento Nacional</span>
-        <span class="patrimonio-tag">Patrimonio Cultural</span>
+        <span class="patrimonio-tag">Patrimonio Nacional</span>
+        <span class="patrimonio-tag">Patrimonio Cultural Venezolano</span>
         <span class="patrimonio-tag">Patrimonio Arquitectónico</span>
-        <span class="patrimonio-tag">Patrimonio Museístico</span>
+        <span class="patrimonio-tag">Patrimonio Museístico de Estado Aragua</span>
         <span class="patrimonio-tag">Plaza Monumento Nacional</span>
       </div>
     </div>
@@ -85,7 +91,7 @@
   </section>
 
   <!-- ============================================
-       GALERÍA — Recorre el Museo (Window Carousel con Cover Flow 3D)
+       GALERÍA — Recorre el Museo (Window Carousel / Cover Flow 3D)
        ============================================ -->
   <section class="section galeria" id="galeria">
     <span class="section__label">Espacios</span>
@@ -94,28 +100,28 @@
 
     <div class="window-carousel" id="windowCarousel">
       <div class="wc-slide">
-        <img src="img/hangar-fachada.jpg" alt="Fachada del Hangar Histórico de Madera 1920" draggable="false">
+        <img decoding="async" src="img/hangar-fachada.jpg" alt="Fachada del Hangar Histórico de Madera 1920" draggable="false">
         <span class="wc-slide__label">Hangar de Madera (1920)</span>
       </div>
       <div class="wc-slide">
-        <img src="img/f16-fighting-falcon.jpg" alt="F-16 Fighting Falcon FAV" draggable="false">
+        <img decoding="async" src="img/m-f16.jpg" alt="F-16 Fighting Falcon exhibido en el museo" draggable="false">
         <span class="wc-slide__label">F-16 Fighting Falcon</span>
       </div>
       <div class="wc-slide">
-        <img src="img/monumento-gomez.jpg" alt="Plaza Monumento al Aviador" draggable="false">
+        <img decoding="async" src="img/monumento-gomez.jpg" alt="Plaza Monumento al Aviador" draggable="false">
         <span class="wc-slide__label">Plaza Monumento al Aviador</span>
       </div>
       <div class="wc-slide">
-        <img src="img/caudron-g3.jpg" alt="Caudron G-3 Francés" draggable="false">
-        <span class="wc-slide__label">Caudron G-3 (Primer avión)</span>
+        <img decoding="async" src="img/m-caudron.jpg" alt="Caudron G-3, primer avión de la aviación militar" draggable="false">
+        <span class="wc-slide__label">Caudron G-3 (1920)</span>
       </div>
       <div class="wc-slide">
-        <img src="img/douglas-dc3.jpg" alt="Douglas DC-3 Aeropostal" draggable="false">
-        <span class="wc-slide__label">Douglas DC-3 Aeropostal</span>
+        <img decoding="async" src="img/m-cf5.jpg" alt="Caza CF-5 (VF-5) en el museo" draggable="false">
+        <span class="wc-slide__label">CF-5 (VF-5)</span>
       </div>
       <div class="wc-slide">
-        <img src="img/rand-robinson-kr2s.jpg" alt="KR-2S Avión en vuelo" draggable="false">
-        <span class="wc-slide__label">KR-2S (Operativo de vuelo)</span>
+        <img decoding="async" src="img/m-kr2s.jpg" alt="KR-2S, único avión operativo del museo" draggable="false">
+        <span class="wc-slide__label">KR-2S (único operativo)</span>
       </div>
     </div>
     <p class="wc-hint">
@@ -125,7 +131,7 @@
   </section>
 
   <!-- ============================================
-       AERONAVES — Las Estrellas del Museo (Window Carousel)
+       AERONAVES — Las Estrellas del Museo
        ============================================ -->
   <section class="section aeronaves" id="aeronaves">
     <span class="section__label">Colección Militar</span>
@@ -138,7 +144,7 @@
         <!-- 01: F-16 FIGHTING FALCON -->
         <div class="carousel__card">
           <div class="card__image wc-card-window">
-            <img class="wc-card-window__img" src="img/f16-fighting-falcon.jpg" alt="F-16 Fighting Falcon en el Museo Aeronáutico" draggable="false">
+            <img decoding="async" loading="lazy" class="wc-card-window__img" src="img/m-f16.jpg" alt="F-16 Fighting Falcon en el Museo Aeronáutico" draggable="false">
             <div class="card__window-overlay"></div>
             <span class="card__number">01</span>
             <span class="card__badge">La Joya de la Corona</span>
@@ -149,11 +155,11 @@
             <div class="card__specs">
               <div class="spec">
                 <span class="spec__label">Llegada</span>
-                <span class="spec__value">1983 (1º en LatAm)</span>
+                <span class="spec__value">16/11/1983 (1º en LatAm)</span>
               </div>
               <div class="spec">
                 <span class="spec__label">Motor</span>
-                <span class="spec__value">Pratt & Whitney F100</span>
+                <span class="spec__value">P&W F100-PW-220E</span>
               </div>
               <div class="spec">
                 <span class="spec__label">Vel. máx.</span>
@@ -164,9 +170,9 @@
                 <span class="spec__value">24 aeronaves (R. Reagan)</span>
               </div>
             </div>
-            <p class="card__history">Venezuela fue el primer país de Latinoamérica en adquirir el F-16. Reconocidos mundialmente por su desempeño en ejercicios militares internacionales como Red Flag (EE.UU.) y CRUZEX (Brasil).</p>
+            <p class="card__history">El gobierno de Ronald Reagan aprobó la venta de 24 aeronaves. Los primeros F-16B llegaron al país el 16 de noviembre de 1983 y los F-16A a partir de mayo de 1985. Venezuela fue el primer país de Latinoamérica en operarlos, y sus pilotos destacaron en ejercicios como Red Flag (EE. UU.) y CRUZEX (Brasil).</p>
             <div class="card__curiosity">
-              <strong>💡 Dato curioso:</strong> Sus pilotos de combate venezolanos son considerados temibles y altamente respetados a nivel mundial.
+              <strong>💡 Dato curioso:</strong> La flota A/B Block 15 fue llevada a la variante OCU: pod Litening, misiles Python IV, bombas LGB Elta Lizard y motor F100-PW-220E.
             </div>
           </div>
         </div>
@@ -174,7 +180,7 @@
         <!-- 02: DASSAULT MIRAGE 50 EV/DV -->
         <div class="carousel__card">
           <div class="card__image wc-card-window">
-            <img class="wc-card-window__img" src="img/mirage-50-ev.jpg" alt="Dassault Mirage 50 EV en el Museo Aeronáutico" draggable="false">
+            <img decoding="async" loading="lazy" class="wc-card-window__img" src="img/m-mirage-50.jpg" alt="Dassault Mirage 50 EV en el Museo Aeronáutico" draggable="false">
             <div class="card__window-overlay"></div>
             <span class="card__number">02</span>
             <span class="card__badge">El Cazador Modernizado</span>
@@ -185,24 +191,24 @@
             <div class="card__specs">
               <div class="spec">
                 <span class="spec__label">Origen</span>
-                <span class="spec__value">1971 / Mod. años 80</span>
+                <span class="spec__value">1971 / Modernización años 80</span>
               </div>
               <div class="spec">
                 <span class="spec__label">Motor</span>
                 <span class="spec__value">SNECMA ATAR 9K-50</span>
               </div>
               <div class="spec">
-                <span class="spec__label">Vel. máx.</span>
-                <span class="spec__value">2.350 km/h (Mach 2.2)</span>
-              </div>
-              <div class="spec">
                 <span class="spec__label">Radar</span>
                 <span class="spec__value">Thomson-CSF Cyrano IV</span>
               </div>
+              <div class="spec">
+                <span class="spec__label">Alcance</span>
+                <span class="spec__value">Sonda de reabastecimiento</span>
+              </div>
             </div>
-            <p class="card__history">Nació para reemplazar a los viejos F-86K. Tuvo una modernización integral en los años 80 con aletas canard, radar Cyrano IV y sonda de reabastecimiento en vuelo que le otorgó alcance casi ilimitado.</p>
+            <p class="card__history">En 1971 se ordenaron 10 Mirage IIIE, 4 Mirage 5 y 2 Mirage 5E, y nació el Grupo de Caza N.º 11 en la Base Aérea El Libertador. A finales de los 80 se llevaron al estándar Mirage 50, con nuevos sistemas de navegación, control de tiro y ataque.</p>
             <div class="card__curiosity">
-              <strong>💡 Dato curioso:</strong> Incorporó el revolucionario sistema HOTAS (Hands On Throttle And Stick) para combatir sin soltar los controles de vuelo.
+              <strong>💡 Dato curioso:</strong> Sumó aletas canard, HOTAS y HUD, lo que permite al piloto elegir armas sin soltar los mandos ni dejar de mirar al objetivo.
             </div>
           </div>
         </div>
@@ -210,13 +216,13 @@
         <!-- 03: BOEING STEARMAN PT-17 KAYDET -->
         <div class="carousel__card">
           <div class="card__image wc-card-window">
-            <img class="wc-card-window__img" src="img/stearman-pt17.jpg" alt="Boeing Stearman PT-17 Kaydet en el Museo Aeronáutico" draggable="false">
+            <img decoding="async" loading="lazy" class="wc-card-window__img" src="img/m-stearman-pt17.jpg" alt="Boeing Stearman PT-17 Kaydet en el Museo Aeronáutico" draggable="false">
             <div class="card__window-overlay"></div>
             <span class="card__number">03</span>
             <span class="card__badge">El Abuelo Amarillo</span>
           </div>
           <div class="card__body">
-            <h3 class="card__name">Boeing Stearman PT-17 "Kaydet"</h3>
+            <h3 class="card__name">Boeing Stearman PT-17 “Kaydet”</h3>
             <span class="card__type">Biplano de entrenamiento primario</span>
             <div class="card__specs">
               <div class="spec">
@@ -236,9 +242,9 @@
                 <span class="spec__value">10.346+ ejemplares</span>
               </div>
             </div>
-            <p class="card__history">El biplano más recordado de la aviación militar. El ejemplar exhibido en color amarillo perteneció al célebre "Escuadrón Legendario" (1981-1993), forjando a cientos de aviadores militares.</p>
+            <p class="card__history">Se construyeron al menos 8.584 unidades en Estados Unidos durante los años 30 y 40; hasta febrero de 1945 la cifra superaba los 10.346 ejemplares. Fueron los últimos biplanos en operar en la Escuela de Aviación Militar. El ejemplar amarillo perteneció al “Escuadrón Legendario” (1981-1993).</p>
             <div class="card__curiosity">
-              <strong>💡 Dato curioso:</strong> Tras la Segunda Guerra Mundial, miles de estos aviones fueron adquiridos en el mercado civil para fumigación agrícola y acrobacias aéreas.
+              <strong>💡 Dato curioso:</strong> Tras la guerra, miles de estos aviones se vendieron al mercado civil para fumigación agrícola, acrobacias aéreas y paseos sobre las alas en exhibiciones.
             </div>
           </div>
         </div>
@@ -246,13 +252,13 @@
         <!-- 04: FAIRCHILD PT-19 CORNELL -->
         <div class="carousel__card">
           <div class="card__image wc-card-window">
-            <img class="wc-card-window__img" src="img/fairchild-pt19.jpg" alt="Fairchild PT-19 Cornell en el Museo Aeronáutico" draggable="false">
+            <img decoding="async" loading="lazy" class="wc-card-window__img" src="img/m-pt19.jpg" alt="Fairchild PT-19 Cornell en el Museo Aeronáutico" draggable="false">
             <div class="card__window-overlay"></div>
             <span class="card__number">04</span>
             <span class="card__badge">El Avión de Dos Banderas</span>
           </div>
           <div class="card__body">
-            <h3 class="card__name">Fairchild PT-19 "Cornell"</h3>
+            <h3 class="card__name">Fairchild PT-19 “Cornell”</h3>
             <span class="card__type">Entrenador elemental monoplano</span>
             <div class="card__specs">
               <div class="spec">
@@ -261,7 +267,7 @@
               </div>
               <div class="spec">
                 <span class="spec__label">Motor</span>
-                <span class="spec__value">Ranger L-440-3</span>
+                <span class="spec__value">Ranger L-440</span>
               </div>
               <div class="spec">
                 <span class="spec__label">Vel. máx.</span>
@@ -272,9 +278,9 @@
                 <span class="spec__value">MUSAL Brasil (1994)</span>
               </div>
             </div>
-            <p class="card__history">Adquirido originalmente bajo el Acuerdo de Préstamo y Arriendo con Estados Unidos en 1941. Esta histórica aeronave fue donada con honores por el Museo Aeroespacial de Brasil (MUSAL) en 1994.</p>
+            <p class="card__history">Veinte unidades fueron adquiridas por la Escuela de Aviación Militar bajo el Acuerdo de Préstamo y Arriendo firmado con el gobierno estadounidense en 1941. En 1994 fue donado en intercambio por el Museo Aeroespacial de la Fuerza Aérea Brasileña e ingresó al museo el 16 de noviembre de ese año.</p>
             <div class="card__curiosity">
-              <strong>💡 Dato curioso:</strong> Está pintado con dos esquemas distintos: el costado izquierdo luce la librea de la Fuerza Aérea Brasileña y el derecho la de la Fuerza Aérea Venezolana.
+              <strong>💡 Dato curioso:</strong> Está pintado longitudinalmente: el lado izquierdo con los colores de la Fuerza Aérea Brasileña y el derecho con los de la Aviación Militar Venezolana.
             </div>
           </div>
         </div>
@@ -282,7 +288,7 @@
         <!-- 05: CF-5 (VF-5) FREEDOM FIGHTER -->
         <div class="carousel__card">
           <div class="card__image wc-card-window">
-            <img class="wc-card-window__img" src="img/cf5-vf5.jpg" alt="Canadair CF-5 VF-5 en el Museo Aeronáutico" draggable="false">
+            <img decoding="async" loading="lazy" class="wc-card-window__img" src="img/m-cf5.jpg" alt="Canadair CF-5 VF-5 en el Museo Aeronáutico" draggable="false">
             <div class="card__window-overlay"></div>
             <span class="card__number">05</span>
             <span class="card__badge">El Guerrero de la Corbeta Caldas</span>
@@ -296,21 +302,21 @@
                 <span class="spec__value">1972 (Canadá)</span>
               </div>
               <div class="spec">
-                <span class="spec__label">Motor</span>
-                <span class="spec__value">2× GE J85-GE-15</span>
+                <span class="spec__label">Vel. máx.</span>
+                <span class="spec__value">Mach 1.04 a 11.000 m</span>
               </div>
               <div class="spec">
-                <span class="spec__label">Vel. máx.</span>
-                <span class="spec__value">1.575 km/h (Mach 1.3)</span>
+                <span class="spec__label">Unidades</span>
+                <span class="spec__value">16 CF-5A + 2 CF-5D</span>
               </div>
               <div class="spec">
                 <span class="spec__label">Proyecto</span>
-                <span class="spec__value">Grifo ($30 Millones)</span>
+                <span class="spec__value">Grifo ($30 millones)</span>
               </div>
             </div>
-            <p class="card__history">Llegó en 1972 para relevar a los Venom y F-86F. Tuvo un rol decisivo en la defensa de la soberanía nacional durante la crisis del Golfo de Venezuela con la Corbeta colombiana Caldas en agosto de 1987.</p>
+            <p class="card__history">En 1972 llegaron 16 CF-5A (dos en versión de reconocimiento) y 2 biplazas CF-5D para relevar a los Venom, Vampire y F-86F del Grupo de Caza N.º 12. Renombrados VF-5A, formaron a los futuros pilotos de los Mirage 50 y los F-16, y en 1993 iniciaron el proyecto Grifo con Singapore Aerospace.</p>
             <div class="card__curiosity">
-              <strong>💡 Dato curioso:</strong> Formó a las generaciones de pilotos que luego volaron los Mirage 50 y F-16. Tras su retiro, su misión fue asumida por el L-15 Falcon.
+              <strong>💡 Dato curioso:</strong> Tras la crisis del Golfo con la corbeta colombiana Caldas (agosto de 1987) se les mejoró el control de fuego, se les añadió sonda de reabastecimiento y dispensadores de chaff y flare. Hoy su reemplazo es el L-15 Falcon.
             </div>
           </div>
         </div>
@@ -318,7 +324,7 @@
         <!-- 06: NORTH AMERICAN T-2D BUCKEYE -->
         <div class="carousel__card">
           <div class="card__image wc-card-window">
-            <img class="wc-card-window__img" src="img/t2d-buckeye.jpg" alt="North American T-2D Buckeye en el Museo Aeronáutico" draggable="false">
+            <img decoding="async" loading="lazy" class="wc-card-window__img" src="img/m-t2d-buckeye.jpg" alt="North American T-2D Buckeye en el Museo Aeronáutico" draggable="false">
             <div class="card__window-overlay"></div>
             <span class="card__number">06</span>
             <span class="card__badge">El Formador de Cazas</span>
@@ -328,8 +334,8 @@
             <span class="card__type">Entrenador avanzado a reacción</span>
             <div class="card__specs">
               <div class="spec">
-                <span class="spec__label">Año</span>
-                <span class="spec__value">1972</span>
+                <span class="spec__label">Años</span>
+                <span class="spec__value">1972 – 1977</span>
               </div>
               <div class="spec">
                 <span class="spec__label">Motor</span>
@@ -344,9 +350,9 @@
                 <span class="spec__value">1.723 km</span>
               </div>
             </div>
-            <p class="card__history">Pilar del entrenamiento a reacción en Venezuela. Fue integrante estelar del famoso Grupo Acrobático "Las Águilas" durante los años 70, deleitando al país con maniobras de alta precisión.</p>
+            <p class="card__history">Venezuela adquirió dos lotes de doce unidades que llegaron entre 1972 y 1977. Operaron en Boca de Río (Sucre) hasta 1987 y en los años 70 integraron el Grupo Acrobático “Las Águilas”. Luego pasaron al Escuadrón C-35, transformado en Escuela de Combate, y cerraron su vida operativa en 1999 en Barcelona.</p>
             <div class="card__curiosity">
-              <strong>💡 Dato curioso:</strong> Su misión esencial en la academia era filtrar e instruir únicamente a pilotos con auténtica "vocación de caza".
+              <strong>💡 Dato curioso:</strong> Su misión esencial era filtrar e instruir únicamente a los pilotos con auténtica “vocación de caza”.
             </div>
           </div>
         </div>
@@ -354,13 +360,13 @@
         <!-- 07: BEECHCRAFT D-18 "EXPEDITOR" -->
         <div class="carousel__card">
           <div class="card__image wc-card-window">
-            <img class="wc-card-window__img" src="img/beechcraft-d18.jpg" alt="Beechcraft D-18 Expeditor en el Museo Aeronáutico" draggable="false">
+            <img decoding="async" loading="lazy" class="wc-card-window__img" src="img/m-d18.jpg" alt="Beechcraft D-18 Expeditor en el Museo Aeronáutico" draggable="false">
             <div class="card__window-overlay"></div>
             <span class="card__number">07</span>
             <span class="card__badge">El Veterano de Carga</span>
           </div>
           <div class="card__body">
-            <h3 class="card__name">Beechcraft D-18 "Expeditor"</h3>
+            <h3 class="card__name">Beechcraft D-18 “Expeditor”</h3>
             <span class="card__type">Transporte ligero y enlace militar</span>
             <div class="card__specs">
               <div class="spec">
@@ -376,13 +382,13 @@
                 <span class="spec__value">360 km/h</span>
               </div>
               <div class="spec">
-                <span class="spec__label">Escuadrón</span>
-                <span class="spec__value">Escuadrón Legendario</span>
+                <span class="spec__label">Ingreso</span>
+                <span class="spec__value">14/07/1994</span>
               </div>
             </div>
-            <p class="card__history">Caballo de batalla del transporte y reconocimiento fotográfico en el territorio nacional. Conectó bases remotas y fue pieza clave de la aviación militar durante casi dos décadas.</p>
+            <p class="card__history">Comenzó a operar en Venezuela en 1947 y fue una unidad de transporte militar muy útil hasta la década de los 60. Perteneció al “Escuadrón Legendario” (1981-1993) e ingresó al museo el 14 de julio de 1994.</p>
             <div class="card__curiosity">
-              <strong>💡 Dato curioso:</strong> Un modelo similar estableció en 1939 el récord histórico al volar la ruta Maracay – Miami en tan solo 6 horas.
+              <strong>💡 Dato curioso:</strong> Un modelo similar estableció en 1939 el récord de vuelo sin escala entre Maracay y Miami: seis horas de recorrido.
             </div>
           </div>
         </div>
@@ -390,7 +396,7 @@
         <!-- 08: SUD SA 3160 ALOUETTE III -->
         <div class="carousel__card">
           <div class="card__image wc-card-window">
-            <img class="wc-card-window__img" src="img/alouette-iii.jpg" alt="Sud SA 3160 Alouette III en el Museo Aeronáutico" draggable="false">
+            <img decoding="async" loading="lazy" class="wc-card-window__img" src="img/m-alouette.jpg" alt="Sud SA 3160 Alouette III en el Museo Aeronáutico" draggable="false">
             <div class="card__window-overlay"></div>
             <span class="card__number">08</span>
             <span class="card__badge">El Helicóptero Pionero</span>
@@ -401,7 +407,7 @@
             <div class="card__specs">
               <div class="spec">
                 <span class="spec__label">Llegada</span>
-                <span class="spec__value">Junio 1966 (20 uds)</span>
+                <span class="spec__value">Junio 1966 (6 de 20)</span>
               </div>
               <div class="spec">
                 <span class="spec__label">Motor</span>
@@ -413,12 +419,12 @@
               </div>
               <div class="spec">
                 <span class="spec__label">Armamento</span>
-                <span class="spec__value">Ametralladora M-60 (7.62 mm)</span>
+                <span class="spec__value">Ametralladora M-60 (7,62 mm)</span>
               </div>
             </div>
-            <p class="card__history">El primer lote de 20 helicópteros llegó en junio de 1966 para sustituir a los veteranos Sikorsky S-55 y Bell 47-J, revolucionando las misiones de rescate, evacuación médica y transporte en áreas de difícil acceso.</p>
+            <p class="card__history">En junio de 1966 arribaron los primeros seis de un lote de veinte unidades que reemplazaron a los veteranos Sikorsky S-55 y Bell 47-J, iniciando la modernización de las alas rotativas en el Grupo de Reconocimiento y Enlace N.º 1. Ingresó a MUSAVIA el 5 de febrero de 1995.</p>
             <div class="card__curiosity">
-              <strong>💡 Dato curioso:</strong> Estaba artillado con ametralladora M-60 calibre 7.62 mm para misiones de apoyo aéreo cercano y patrullaje de fronteras.
+              <strong>💡 Dato curioso:</strong> Tuvo destacada actuación en los teatros de operaciones antiguerrilleros, en misiones de rescate y salvamento, y estaba artillado para apoyo aéreo cercano.
             </div>
           </div>
         </div>
@@ -433,49 +439,648 @@
   </section>
 
   <!-- ============================================
-       PLAZA MONUMENTO AL AVIADOR
+       COLECCIÓN COMPLETA — Guía del museo
        ============================================ -->
-  <section class="section monumento" id="monumento">
-    <span class="section__label">Homenaje a los Héroes</span>
-    <h2 class="section__title">Plaza Monumento al Aviador</h2>
-    <p class="section__desc">Un espacio solemne y único en Venezuela que rinde tributo a los pioneros que entregaron su vida por la aviación nacional.</p>
+  <section class="section coleccion" id="coleccion">
+    <span class="section__label">Guía Completa</span>
+    <h2 class="section__title">La Colección, Aeronave por Aeronave</h2>
+    <p class="section__desc">Esta guía recorre 45 de las 56 aeronaves y piezas que conserva el museo, agrupadas como se visitan: primero el hangar, luego los patios y al final los aviones pioneros. Toca cualquier foto para verla a pantalla completa.</p>
 
-    <figure class="reveal-figure zoomable" data-zoom-src="img/monumento-gomez.jpg" data-zoom-caption="Estatua del Gral. Juan Vicente Gómez · Plaza Monumento al Aviador · Museo Aeronáutico de Maracay">
-      <img
-        class="revealing-image"
-        src="img/monumento-gomez.jpg"
-        alt="Estatua del General Juan Vicente Gómez en el Museo Aeronáutico"
-        loading="lazy"
-      >
-      <figcaption>Estatua del Gral. Juan Vicente Gómez (Manuel de la Fuente, 1995) · Toca para ampliar</figcaption>
-      <span class="zoom-hint">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg>
-      </span>
+    <!-- GRUPO 1 -->
+    <div class="collection-group">
+      <div class="collection-group__head">
+        <h3 class="collection-group__title">Dentro del hangar</h3>
+        <span class="collection-group__count">4 aeronaves</span>
+      </div>
+
+      <div class="plane-grid">
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-f16.jpg" data-zoom-caption="F-16 Fighting Falcon · Museo Aeronáutico de Maracay">
+            <img decoding="async" src="img/m-f16.jpg" alt="F-16 Fighting Falcon exhibido dentro del hangar" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Caza polivalente · EE. UU.</span>
+            <h4 class="plane-card__name">F-16 Fighting Falcon</h4>
+            <p class="plane-card__text">El primer F-16 de Latinoamérica. La flota A/B Block 15 fue configurada a la variante OCU, con pod Litening, misiles Python IV, bombas LGB Elta Lizard y motor F100-PW-220E. Dominó los cielos en los ejercicios Red Flag y CRUZEX.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>2.172 km/h</strong> · Motor <strong>P&W F100</strong> · Envergadura <strong>9,5 m</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-mirage-50.jpg" data-zoom-caption="Dassault Mirage 50 EV · Museo Aeronáutico de Maracay">
+            <img decoding="async" src="img/m-mirage-50.jpg" alt="Dassault Mirage 50 EV con su armamento en exposición" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Interceptor supersónico · Francia</span>
+            <h4 class="plane-card__name">Dassault Mirage 50 EV/DV</h4>
+            <p class="plane-card__text">Nació para sustituir a los viejos F-86K en tareas de intercepción y ataque a tierra. La modernización de los años 80 añadió aletas canard, motor ATAR 9K-50, radar Cyrano IV, guerra electrónica y sonda de reabastecimiento en vuelo.</p>
+            <p class="plane-card__specs">Motor <strong>ATAR 9K-50</strong> · Radar <strong>Cyrano IV</strong> · Sistema <strong>HOTAS + HUD</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-stearman-pt17.jpg" data-zoom-caption="Boeing Stearman PT-17 Kaydet · Museo Aeronáutico de Maracay">
+            <img decoding="async" src="img/m-stearman-pt17.jpg" alt="Boeing Stearman PT-17 amarillo del Escuadrón Legendario" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Biplano de entrenamiento · EE. UU.</span>
+            <h4 class="plane-card__name">Boeing Stearman PT-17 “Kaydet”</h4>
+            <p class="plane-card__text">Adquirido en la década de los cuarenta para los cadetes de la Escuela de Aviación. Fue el último biplano en operar allí y tuvo un empleo masivo en la Segunda Guerra Mundial. El ejemplar amarillo pertenece al “Escuadrón Legendario”.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>199 km/h</strong> · Fabricados <strong>10.346+</strong> · Motor <strong>Continental R-670</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-pt19.jpg" data-zoom-caption="Fairchild PT-19 Cornell · Museo Aeronáutico de Maracay">
+            <img decoding="async" src="img/m-pt19.jpg" alt="Fairchild PT-19 Cornell con dos libreas" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Entrenador elemental · EE. UU.</span>
+            <h4 class="plane-card__name">Fairchild PT-19 “Cornell”</h4>
+            <p class="plane-card__text">Veinte unidades llegaron en 1941 por el Acuerdo de Préstamo y Arriendo. Donado por el Museo Aeroespacial de la Fuerza Aérea Brasileña en 1994, luce dos libreas: Brasil a la izquierda y Venezuela a la derecha. Ingresó al museo el 16/11/1994.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>181 km/h</strong> · Motor <strong>Ranger L-440</strong> · Ingreso <strong>16/11/1994</strong></p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- GRUPO 2 -->
+    <div class="collection-group">
+      <div class="collection-group__head">
+        <h3 class="collection-group__title">Fuera del hangar</h3>
+        <span class="collection-group__count">37 aeronaves y piezas</span>
+      </div>
+
+      <div class="plane-grid">
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-cf5.jpg" data-zoom-caption="CF-5 (VF-5) · Museo Aeronáutico de Maracay">
+            <img decoding="async" src="img/m-cf5.jpg" alt="Caza CF-5 (VF-5) en exposición" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Caza táctico · Canadá</span>
+            <h4 class="plane-card__name">CF-5 (VF-5)</h4>
+            <p class="plane-card__text">Reemplazó a los Venom, Vampire y F-86F en 1972. Armado con dos cañones de 20 mm, misiles Sidewinder, cohetes y bombas de 1.000 libras. Tras la crisis con la corbeta Caldas se modernizó y en 1993 arrancó el proyecto Grifo con Singapur Aerospace.</p>
+            <p class="plane-card__specs">Mach <strong>1.04</strong> a 11.000 m · Unidades <strong>16 + 2</strong> · Modernización <strong>Grifo</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-t2d-buckeye.jpg" data-zoom-caption="North American T-2D Buckeye · Museo Aeronáutico de Maracay">
+            <img decoding="async" src="img/m-t2d-buckeye.jpg" alt="North American T-2D Buckeye" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Entrenador a reacción · EE. UU.</span>
+            <h4 class="plane-card__name">North American T-2D Buckeye</h4>
+            <p class="plane-card__text">Dos lotes de doce unidades entre 1972 y 1977. Formó parte del Grupo Acrobático “Las Águilas” y luego del Escuadrón C-35, convertido en Escuela de Combate para pilotos con vocación de caza. Se retiró en 1999 en Barcelona.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>862 km/h</strong> · 2× <strong>J85-GE-4</strong> · Alcance <strong>1.723 km</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-at11.jpg" data-zoom-caption="Beechcraft AT-11 Navigator · Museo Aeronáutico de Maracay">
+            <img decoding="async" src="img/m-at11.jpg" alt="Beechcraft AT-11 Navigator" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Entrenamiento bimotor · EE. UU.</span>
+            <h4 class="plane-card__name">Beechcraft AT-11 “Navigator”</h4>
+            <p class="plane-card__text">Operó desde principios de los años 40 en la transición de monomotores a bimotores, además de misiones de reconocimiento y enlace. Se mantuvo activo hasta finales de los años sesenta.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>358 km/h</strong> · Radio de acción <strong>1.170 km</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-d18.jpg" data-zoom-caption="Beechcraft D-18 Expeditor · Museo Aeronáutico de Maracay">
+            <img decoding="async" src="img/m-d18.jpg" alt="Beechcraft D-18 Expeditor" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Transporte militar · EE. UU.</span>
+            <h4 class="plane-card__name">Beechcraft D-18 “Expeditor”</h4>
+            <p class="plane-card__text">Unidad de transporte militar desde 1947 hasta los años 60. Un modelo similar estableció en 1939 el récord de vuelo sin escala Maracay–Miami en seis horas. Ingresó al museo el 14/07/1994.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>360 km/h</strong> · 2× <strong>R-985</strong> · <strong>Escuadrón Legendario</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-cessna185.jpg" data-zoom-caption="Cessna 185 U-17 Skywagon · Museo Aeronáutico de Maracay">
+            <img decoding="async" src="img/m-cessna185.jpg" alt="Cessna 185 U-17 Skywagon" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Enlace y vigilancia · EE. UU.</span>
+            <h4 class="plane-card__name">Cessna 185 U-17 “Skywagon”</h4>
+            <p class="plane-card__text">Voló por primera vez en julio de 1960. La Guardia Nacional la adquirió el 14/03/1967 y la destinó a Santa Bárbara (Barinas). Vigiló las reservas forestales de Caparo, Ticoporo, San Camilo y la cuenca del Uribante, y apoyó la frontera con Colombia. Donada en 1995.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>285 km/h</strong> · Equipable con <strong>ruedas, patines o flotadores</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-c47.jpg" data-zoom-caption="Douglas C-47 Skytrain · Museo Aeronáutico de Maracay">
+            <img decoding="async" src="img/m-c47.jpg" alt="Douglas C-47 Skytrain" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Transporte militar · EE. UU.</span>
+            <h4 class="plane-card__name">Douglas C-47 “Skytrain”</h4>
+            <p class="plane-card__text">Operó desde 1947 en el Escuadrón Transporte N.º 1, en carga, pasajeros, paracaidistas y socorro nacional e internacional. El ejemplar exhibido representa al C-47 que el 20 de junio de 1963 voló a Cali portando la antorcha simbólica de los X Juegos Olímpicos.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>370 km/h</strong> · <strong>27 pasajeros</strong> · Servicio hasta <strong>1980</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-kr2s.jpg" data-zoom-caption="KR-2S, único avión operativo del museo">
+            <img decoding="async" src="img/m-kr2s.jpg" alt="KR-2S construido por el Capitán Miguel Franchi" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Deportivo artesanal · Venezuela</span>
+            <h4 class="plane-card__name">KR-2S</h4>
+            <p class="plane-card__text">Avión ligero de madera y fibra de vidrio, biplaza lado a lado y tren fijo, construido por el Capitán de Navío Miguel Franchi en El Limón (Maracay). Se inició en mayo de 1998 y su primer vuelo fue el 5 de diciembre de 2004.</p>
+            <p class="plane-card__specs">Vel. <strong>320 km/h</strong> · <strong>Único avión operativo</strong> del museo · Llegó en <strong>2011</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-dc3.jpg" data-zoom-caption="Douglas DC-3 de Aeropostal · Museo Aeronáutico de Maracay">
+            <img decoding="async" src="img/m-dc3.jpg" alt="Douglas DC-3 con librea de Aeropostal" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Transporte civil · EE. UU.</span>
+            <h4 class="plane-card__name">Douglas DC-3</h4>
+            <p class="plane-card__text">El primer DC-3 voló el 17 de diciembre de 1935 y rompió récords de velocidad costa a costa en Estados Unidos. El ejemplar, matrícula YV-C-AKE, rinde homenaje a la Línea Aeropostal Venezolana, creada en 1934 al comprar el Estado los activos de la Compagnie Générale Aéropostale.</p>
+            <p class="plane-card__specs">Primer vuelo <strong>17/12/1935</strong> · Homenaje a <strong>Aeropostal (1934)</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-alouette.jpg" data-zoom-caption="Sud SA 3160 Alouette III">
+            <img decoding="async" src="img/m-alouette.jpg" alt="Helicóptero Alouette III" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Helicóptero utilitario · Francia</span>
+            <h4 class="plane-card__name">Sud SA 3160 Alouette III</h4>
+            <p class="plane-card__text">Los primeros seis de veinte unidades llegaron en junio de 1966 para reemplazar a los S-55 y Bell 47-J. Participaron en operaciones antiguerrilleras, rescate y salvamento. Ingresó a MUSAVIA el 05/02/1995.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>176 km/h</strong> · <strong>M-60 7,62 mm</strong> · <strong>Turbomeca Artouste IIIB</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-bell412.jpg" data-zoom-caption="Bell 412 de transporte presidencial">
+            <img decoding="async" src="img/m-bell412.jpg" alt="Helicóptero Bell 412" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Helicóptero bimotor · EE. UU.</span>
+            <h4 class="plane-card__name">Bell 412</h4>
+            <p class="plane-card__text">Se recibieron 2 SP en agosto de 1989, 4 de 10 EP en julio de 1998 y los 6 restantes en septiembre de 1999. El ejemplar exhibido fue helicóptero de transporte presidencial.</p>
+            <p class="plane-card__specs">Rotor de <strong>4 palas</strong> · Uso <strong>presidencial</strong> · Desarrollo del <strong>Bell 212</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-uh1.jpg" data-zoom-caption="Bell UH-1 Huey Iroquois">
+            <img decoding="async" src="img/m-uh1.jpg" alt="Helicóptero Bell UH-1 Huey" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Helicóptero utilitario · EE. UU.</span>
+            <h4 class="plane-card__name">Bell UH-1 Huey “Iroquois”</h4>
+            <p class="plane-card__text">Veinte unidades adquiridas en 1971. Cumplieron lucha antiguerrillera, búsqueda y salvamento, enlace, reconocimiento y auxilio médico, y cerraron su vida operativa en el Grupo de Operaciones Especiales N.º 10. Ingresó al museo en 1995.</p>
+            <p class="plane-card__specs">Vel. <strong>238 km/h</strong> · <strong>+16.000</strong> producidos · ~<strong>7.000</strong> en Vietnam</p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-s55.jpg" data-zoom-caption="Sikorsky S-55 Chickasaw">
+            <img decoding="async" src="img/m-s55.jpg" alt="Helicóptero Sikorsky S-55 Chickasaw" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Helicóptero utilitario · EE. UU.</span>
+            <h4 class="plane-card__name">Sikorsky S-55 Chickasaw</h4>
+            <p class="plane-card__text">A mediados de los años 50 se adquirieron 5 unidades para búsqueda y rescate en el Escuadrón de Reconocimiento N.º 1. Luego apoyaron las operaciones contra la insurgencia con reconocimiento, enlace y traslado de heridos, hasta ser sustituidos por los UH-1 Huey.</p>
+            <p class="plane-card__specs">Unidades <strong>5</strong> · Misión <strong>búsqueda y rescate</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-bell47.jpg" data-zoom-caption="Bell 47J Ranger">
+            <img decoding="async" src="img/m-bell47.jpg" alt="Helicóptero Bell 47J Ranger" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Helicóptero de enlace · EE. UU.</span>
+            <h4 class="plane-card__name">Bell 47J “Ranger”</h4>
+            <p class="plane-card__text">Adscrito al Escuadrón de Reconocimiento N.º 1 entre 1959 y 1975, con destacada actuación en búsqueda y rescate. Después pasó a la Escuela Técnica de la Aviación para el adiestramiento de mecánicos. Ingresó al museo el 07/11/1995.</p>
+            <p class="plane-card__specs">Crucero <strong>160 km/h</strong> · Ingreso <strong>07/11/1995</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-f86f.jpg" data-zoom-caption="North American F-86F Sabre">
+            <img decoding="async" src="img/m-f86f.jpg" alt="Caza F-86F Sabre" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Caza de reacción · EE. UU.</span>
+            <h4 class="plane-card__name">North American F-86F “Sabre”</h4>
+            <p class="plane-card__text">El primer lote llegó en 1955 y reactivó el Grupo de Caza N.º 36. El 10 de diciembre de ese año, uno de estos aviones cruzó oficialmente por primera vez la barrera del sonido en Venezuela, en la Base Aérea de Palo Negro. Operó hasta 1975.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>1.072 km/h</strong> · <strong>6× cal. .50</strong> · Sonido <strong>1955</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-f86k.jpg" data-zoom-caption="North American F-86K Sabre">
+            <img decoding="async" src="img/m-f86k.jpg" alt="Interceptor F-86K Sabre" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Interceptor todo tiempo · EE. UU. / Italia</span>
+            <h4 class="plane-card__name">North American F-86K “Sabre”</h4>
+            <p class="plane-card__text">Ensamblado por FIAT para la interceptación diurna y nocturna. En 1966 se adquirieron 21 unidades (18 en operación) para reemplazar a los Vampire del Escuadrón de Caza N.º 35. Dio inicio al primer complejo de radares de interceptación en Monte Cano (Falcón). Retirado en 1974.</p>
+            <p class="plane-card__specs">Unidades <strong>21</strong> · Radar <strong>Monte Cano</strong> · Retiro <strong>1974</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-b25.jpg" data-zoom-caption="North American B-25J Mitchell">
+            <img decoding="async" src="img/m-b25.jpg" alt="Bombardero B-25J Mitchell" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Bombardero medio · EE. UU.</span>
+            <h4 class="plane-card__name">North American B-25J “Mitchell”</h4>
+            <p class="plane-card__text">El bimotor más producido de EE. UU. en la Segunda Guerra Mundial (11.000 ejemplares). Ingresó en 1947 al Escuadrón de Bombardeo N.º 40 en Boca de Río y participó en la defensa de Los Monjes (1952), el Porteñazo y el Carupanazo. En 1974 los disponibles pasaron a Bolivia.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>485 km/h</strong> · <strong>13× cal. .50</strong> · <strong>2.700 kg</strong> de bombas</p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-p47.jpg" data-zoom-caption="Republic P-47D Thunderbolt">
+            <img decoding="async" src="img/m-p47.jpg" alt="Caza-bombardero P-47D Thunderbolt" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Caza-bombardero · EE. UU.</span>
+            <h4 class="plane-card__name">Republic P-47D “Thunderbolt”</h4>
+            <p class="plane-card__text">Llegaron 20 aviones en 1947 al Grupo Mixto de Caza y Reconocimiento N.º 9 y se creó el Escuadrón de Caza N.º 36 “Los Diablos”. En septiembre de 1952 expulsaron a los incursores colombianos del Archipiélago de Los Monjes. Retirados en 1955.</p>
+            <p class="plane-card__specs">Vel. <strong>+640 km/h</strong> · <strong>8× cal. .50</strong> · Soporta <strong>16 G</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-queenair.jpg" data-zoom-caption="Beechcraft Queen Air 80">
+            <img decoding="async" src="img/m-queenair.jpg" alt="Beechcraft Queen Air 80" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Ejecutivo utilitario · EE. UU.</span>
+            <h4 class="plane-card__name">Beechcraft Queen Air 80</h4>
+            <p class="plane-card__text">Las dos primeras se recibieron en 1960 para enlace, transporte de personalidades y urgencias médicas. Avión ejecutivo de seis a once plazas, hoy adscrito a los comandos de las bases aéreas. Ingresó al museo el 07/02/1995.</p>
+            <p class="plane-card__specs">Capacidad <strong>6–11 plazas</strong> · Ingreso <strong>07/02/1995</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-p51.jpg" data-zoom-caption="North American P-51D Mustang">
+            <img decoding="async" src="img/m-p51.jpg" alt="Caza P-51D Mustang" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Caza-bombardero · EE. UU.</span>
+            <h4 class="plane-card__name">North American P-51D “Mustang”</h4>
+            <p class="plane-card__text">Uno de los mejores cazas de la Segunda Guerra Mundial. Voló por primera vez en 1940 y su vida operativa se extendió hasta la Guerra de Corea. No perteneció al inventario de la Aviación Militar venezolana.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>703 km/h</strong> · Radio de acción <strong>2.092 km</strong> · <strong>6× .50</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-g222.jpg" data-zoom-caption="Aeritalia G.222 Golfo">
+            <img decoding="async" src="img/m-g222.jpg" alt="Avión de transporte Aeritalia G.222" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Transporte militar mediano · Italia</span>
+            <h4 class="plane-card__name">Aeritalia G.222 “Golfo”</h4>
+            <p class="plane-card__text">Llegó a comienzos de 1984 con la compra de 8 ejemplares (6 para la FAV y 2 para el Ejército) como reemplazo de los C-123 y complemento de los C-130. Recibió el sobrenombre de “Golfo” y la última unidad se retiró en 2003.</p>
+            <p class="plane-card__specs">Ejemplares <strong>8</strong> · Retiro <strong>2003</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-c54.jpg" data-zoom-caption="Douglas C-54A Vaca Sagrada">
+            <img decoding="async" src="img/m-c54.jpg" alt="Douglas C-54A conocido como la Vaca Sagrada" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Transporte presidencial · EE. UU.</span>
+            <h4 class="plane-card__name">Douglas C-54A “Vaca Sagrada”</h4>
+            <p class="plane-card__text">Data de 1942; más de 1.100 ejemplares sirvieron en la Fuerza Aérea estadounidense. Traído en 1949 desde Los Ángeles y acondicionado como avión presidencial para la Junta Militar y luego para Marcos Pérez Jiménez, a quien trasladó a Santo Domingo el 23 de enero de 1958. Restaurado con apoyo de la Fuerza Aérea Colombiana.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>438 km/h</strong> · <strong>18 pasajeros</strong> · Ingreso <strong>06/09/1995</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-c123.jpg" data-zoom-caption="C-123B Provider">
+            <img decoding="async" src="img/m-c123.jpg" alt="Avión de transporte C-123B Provider" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Transporte de asalto · EE. UU.</span>
+            <h4 class="plane-card__name">C-123B “Provider”</h4>
+            <p class="plane-card__text">Trasladados a Venezuela en 1958 y entregados formalmente en 1959 por Rómulo Betancourt. Crearon el Escuadrón de Transporte N.º 2 y fueron decisivos en la conquista de la selva amazónica. En 1970 participaron en la misión Auyantepuy, rescatando el avión de Jimmy Ángel.</p>
+            <p class="plane-card__specs"><strong>60 paracaidistas</strong> o 50 camillas · <strong>Misión Auyantepuy 1970</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-at6.jpg" data-zoom-caption="North American AT-6G Texan">
+            <img decoding="async" src="img/m-at6.jpg" alt="Entrenador AT-6G Texan" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Entrenador avanzado · EE. UU.</span>
+            <h4 class="plane-card__name">North American AT-6G “Texan”</h4>
+            <p class="plane-card__text">El ejemplar es uno de los veinte traídos en 1949 desde Los Ángeles hasta Boca de Río: la navegación más larga hecha por la Aviación Venezolana hasta entonces. Asignados a la Escuela de Aviación Militar, los últimos pasaron al Grupo Aéreo de Caza N.º 12 en los años 60.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>331 km/h</strong> · <strong>2× 7,7 mm</strong> · Radio <strong>1.200 km</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-bt13.jpg" data-zoom-caption="Vultee BT-13 Valiant">
+            <img decoding="async" src="img/m-bt13.jpg" alt="Entrenador Vultee BT-13 Valiant" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Entrenador básico · EE. UU.</span>
+            <h4 class="plane-card__name">Vultee BT-13 “Valiant”</h4>
+            <p class="plane-card__text">Utilizado entre 1941 y 1949 por los alumnos de la Escuela de Aviación Militar en una flotilla de 23 aviones de tren fijo. Algunos fueron cedidos a la Escuela de Aviación Civil Miguel Rodríguez y mantuvieron vida operativa hasta 1958.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>295 km/h</strong> · Producidos <strong>11.537</strong> · 2 tripulantes</p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-vampire.jpg" data-zoom-caption="De Havilland Vampire FB Mk 54">
+            <img decoding="async" src="img/m-vampire.jpg" alt="Caza a reacción De Havilland Vampire" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Caza a reacción · Reino Unido</span>
+            <h4 class="plane-card__name">De Havilland “Vampire” FB Mk 54</h4>
+            <p class="plane-card__text">Adquirido en 1950, con lo que Venezuela fue el primer país de Latinoamérica en emplear cazas a reacción. En 1952 se completaron 24 unidades y se activó el Escuadrón de Caza N.º 35; en 1953 nació el primer equipo acrobático, “Las Panteras del C-35”. Se exhiben un monoplaza y un biplaza.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>800 km/h</strong> · <strong>Primer jet de Latinoamérica</strong> · Retiro <strong>1965</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-canberra82.jpg" data-zoom-caption="English Electric Canberra Mk 82">
+            <img decoding="async" src="img/m-canberra82.jpg" alt="Bombardero English Electric Canberra" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Bombardero mediano · Reino Unido</span>
+            <h4 class="plane-card__name">English Electric Canberra Mk 82</h4>
+            <p class="plane-card__text">Venezuela fue el primer país del continente en operar estos bombarderos bimotores. Los primeros seis se recibieron en 1953 y en 1957 formaron el Escuadrón de Bombardeo N.º 39 en El Libertador (Palo Negro). Prestó servicio en Vietnam bajo la denominación Martin B-57.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>917 km/h</strong> · <strong>6× 1.000 lb</strong> · 3 tripulantes</p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-canberra88.jpg" data-zoom-caption="English Electric Canberra Mk 88">
+            <img decoding="async" src="img/m-canberra88.jpg" alt="Bombardero Canberra Mk 88" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Bombardeo y reconocimiento · Reino Unido</span>
+            <h4 class="plane-card__name">English Electric Canberra Mk 88</h4>
+            <p class="plane-card__text">Adquirido a partir de 1966 para reforzar la dotación del Escuadrón de Bombardeo N.º 39, con funciones de apoyo a las fuerzas de superficie y de reconocimiento. También se compraron los modelos PR-3 y MK-4. Ingresó al museo el 18/05/1994.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>933 km/h</strong> · 2 tripulantes · Ingreso <strong>18/05/1994</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-dove.jpg" data-zoom-caption="De Havilland Dove">
+            <img decoding="async" src="img/m-dove.jpg" alt="Avión de transporte De Havilland Dove" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Transporte ligero · Reino Unido / Canadá</span>
+            <h4 class="plane-card__name">De Havilland “Dove”</h4>
+            <p class="plane-card__text">Inició su operatividad en 1948. La aeronave exhibida fue donada en 1958 a la Aviación Militar por Napoleón Dupuy y asignada al Escuadrón de Bombardeo N.º 40 para enlace, VIP y servicios especiales en todo el país. Terminó su vida operativa en los años 70.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>378 km/h</strong> · Bimotor · Donado en <strong>1958</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-ov10.jpg" data-zoom-caption="Rockwell OV-10E Bronco">
+            <img decoding="async" src="img/m-ov10.jpg" alt="Avión de apoyo táctico OV-10 Bronco" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Apoyo táctico · EE. UU.</span>
+            <h4 class="plane-card__name">Rockwell OV-10E “Bronco”</h4>
+            <p class="plane-card__text">Opera desde 1973 como turbohélice multipropósito en contrainsurgencia y resguardo de fronteras, con gran facilidad para pistas no preparadas. Puede llevar 5 paracaidistas o 6 infantes, o 2 pacientes y un paramédico, más 1.045 kg de carga. Participó en los sucesos del 27 de noviembre de 1992.</p>
+            <p class="plane-card__specs">Carga <strong>1.045 kg</strong> · <strong>2× M-60C</strong> · Pistas cortas</p>
+          </div>
+        </article>
+      </div>
+
+      <h4 class="collection-subtitle">También en exhibición</h4>
+      <div class="plane-lines">
+        <div class="plane-line">
+          <div>
+            <span class="plane-line__name">Sikorsky S-51 “Dragonfly”</span>
+            <span class="plane-line__desc">Primer helicóptero de la Aviación Militar (1948); 165 km/h y 553 kg de carga útil. Operó hasta 1959.</span>
+          </div>
+        </div>
+        <div class="plane-line">
+          <div>
+            <span class="plane-line__name">Beechcraft T-34A “Mentor”</span>
+            <span class="plane-line__desc">41 unidades adquiridas en 1959 (34 para la FAV). Modernizados en 1987 y sustituidos en 2000 por los SF-260EV; 8 fueron donados a Bolivia en 2005.</span>
+          </div>
+        </div>
+        <div class="plane-line">
+          <div>
+            <span class="plane-line__name">Grumman S-2 Tracker</span>
+            <span class="plane-line__desc">Seis S-2E adquiridos en 1972 para el Escuadrón Aeronaval AS-10. Retirados en 1987.</span>
+          </div>
+        </div>
+        <div class="plane-line">
+          <div>
+            <span class="plane-line__name">De Havilland “Venom”</span>
+            <span class="plane-line__desc">Caza-bombardero del Escuadrón de Caza N.º 34 desde 1956. Cuatro cañones de 20 mm, 8 cohetes y 2 bombas de 450 kg. Retirado en 1974.</span>
+          </div>
+        </div>
+        <div class="plane-line">
+          <div>
+            <span class="plane-line__name">De Havilland T-11 “Vampira”</span>
+            <span class="plane-line__desc">Entrenador biplaza lado a lado, adquirido en 1952. Voló en el Escuadrón C-35 hasta mediados de los 70.</span>
+          </div>
+        </div>
+        <div class="plane-line">
+          <div>
+            <span class="plane-line__name">Hunting Percival Jet Provost T-52</span>
+            <span class="plane-line__desc">Entrenador avanzado a reacción (1961-1978). Única aeronave del museo sin accidentes fatales en la Escuela de Aviación Militar.</span>
+          </div>
+        </div>
+        <div class="plane-line">
+          <div>
+            <span class="plane-line__name">Embraer EMB-312 / AT-27 “Tucano”</span>
+            <span class="plane-line__desc">32 unidades recibidas en 1986 (20 T-27 y 12 AT-27). Participaron en los sucesos de 1992.</span>
+          </div>
+        </div>
+        <div class="plane-line">
+          <div>
+            <span class="plane-line__name">Simulador de vuelo F-86K</span>
+            <span class="plane-line__desc">Cabina a tamaño real para entrenar pilotos y simular fallas en vuelo sin riesgo.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRUPO 3 -->
+    <div class="collection-group">
+      <div class="collection-group__head">
+        <h3 class="collection-group__title">Aeronaves pioneras</h3>
+        <span class="collection-group__count">4 aeronaves</span>
+      </div>
+
+      <div class="plane-grid">
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-caudron.jpg" data-zoom-caption="Caudron G-3, primer avión de la aviación militar venezolana">
+            <img decoding="async" src="img/m-caudron.jpg" alt="Caudron G-3 en el hangar de madera" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Primer avión militar · Francia</span>
+            <h4 class="plane-card__name">Caudron G-3</h4>
+            <p class="plane-card__text">Los primeros aviones de entrenamiento de la Escuela de Aviación Militar (1920): llegaron 15 unidades francesas y en ellos aprendieron a volar los primeros pilotos. Voló por primera vez sobre Maracay el 30/10/1920 y fue el primero en sobrevolar el Campo de Carabobo el 24/06/1921, para su inauguración.</p>
+            <p class="plane-card__specs">Vel. <strong>100–112 km/h</strong> · <strong>15 unidades</strong> · Operativo hasta <strong>1935</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-morane.jpg" data-zoom-caption="Morane Saulnier 147">
+            <img decoding="async" src="img/m-morane.jpg" alt="Morane Saulnier 147 en el museo" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Entrenador · Francia</span>
+            <h4 class="plane-card__name">Morane Saulnier 147</h4>
+            <p class="plane-card__text">En 1935 llegaron las tres primeras unidades, traídas por la primera misión aérea que viajó a Francia. El ejemplar es un híbrido: fuselaje y tren de aterrizaje del modelo 147 y ala parasol con cables del MS 138. Más potente que el Caudron, operó en la Escuela hasta 1942.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>140 km/h</strong> · Operativo hasta <strong>1942</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-fleet.jpg" data-zoom-caption="Aircraft Corporation Fleet 10-D">
+            <img decoding="async" src="img/m-fleet.jpg" alt="Biplano Fleet 10-D restaurado" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Entrenador primario · EE. UU.</span>
+            <h4 class="plane-card__name">Fleet 10-D</h4>
+            <p class="plane-card__text">Se adquirieron seis en 1938 para el entrenamiento primario de los cadetes. Proceden de San Diego (California) y el modelo exhibido fue restaurado a su condición original en Estados Unidos en 1994. Superaba en potencia a los entrenadores anteriores.</p>
+            <p class="plane-card__specs">Vel. máx. <strong>200 km/h</strong> · Ingreso <strong>22/12/1994</strong></p>
+          </div>
+        </article>
+
+        <article class="plane-card">
+          <figure class="plane-card__media zoomable" data-zoom-src="img/m-hanriot.jpg" data-zoom-caption="Réplica del Hanriot HD.1 Tacarigua">
+            <img decoding="async" src="img/m-hanriot.jpg" alt="Réplica del caza Hanriot HD.1 Tacarigua" loading="lazy">
+          </figure>
+          <div class="plane-card__body">
+            <span class="plane-card__tag">Réplica de caza · Francia</span>
+            <h4 class="plane-card__name">Hanriot HD.1 “Tacarigua”</h4>
+            <p class="plane-card__text">Caza monoplaza francés de la Primera Guerra Mundial: biplano de construcción sólida y ligera, con ala inferior plana y superior de curvatura pronunciada. En los años 80 el señor Romano Remiddi construyó esta réplica en los talleres de la Escuela Técnica de la FAV en Boca de Río, bautizada “Tacarigua” en homenaje a los pueblos indígenas de los Valles de Aragua.</p>
+            <p class="plane-card__specs"><strong>Réplica</strong> exhibida desde <strong>1994</strong> · Solo <strong>5 originales</strong> en museos del mundo</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PLAZAS Y MONUMENTOS
+       ============================================ -->
+  <section class="section monumentos" id="monumentos">
+    <span class="section__label">Memoria y Homenaje</span>
+    <h2 class="section__title">Plazas y Monumentos</h2>
+    <p class="section__desc">El museo es, en sí mismo, un monumento. A su alrededor, la Plaza Monumento al Aviador y sus esculturas conservan la memoria de quienes dieron su vida por la aviación venezolana.</p>
+
+    <div class="lugares">
+      <article class="lugar">
+        <figure class="lugar__media lugar__media--top zoomable" data-zoom-src="img/monumento-gomez.jpg" data-zoom-caption="Plaza Monumento al Aviador · cuatro cuerpos cuadrados y estatua central">
+          <img decoding="async" src="img/monumento-gomez.jpg" alt="Plaza Monumento al Aviador" loading="lazy">
+        </figure>
+        <div class="lugar__body">
+          <h3 class="lugar__title">Plaza Monumento al Aviador</h3>
+          <p class="lugar__text">Construida como homenaje a la labor de la Escuela de Aviación Militar, su primera etapa se organizó en <strong>cuatro cuerpos cuadrados</strong>. En 1975 se inauguraron dos de ellos con los bustos de los primeros caídos en accidente aéreo; al centro de los otros dos se colocaron los de dos héroes venezolanos de la Primera Guerra Mundial. La estatua central del general <strong>Juan Vicente Gómez</strong> es obra de <strong>Manuel de la Fuente</strong> (1995) y la única erigida en el país. Toca la foto para ampliarla.</p>
+          <ul class="lugar__list">
+            <li><strong>Tte. Vicente Landaeta Gil</strong> — primer aviador fallecido en accidente aéreo.</li>
+            <li><strong>Sgto. mecánico Arturo Betancourt</strong> — primer mecánico fallecido en accidente aéreo.</li>
+            <li><strong>Carlos Meyer Baldó</strong> — “caballero del aire”, héroe de la Primera Guerra Mundial.</li>
+            <li><strong>Luis Camilo Ramírez Ribas</strong> — “caballero del aire”, héroe de la Primera Guerra Mundial.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="lugar">
+        <figure class="lugar__media zoomable" data-zoom-src="img/hangar-fachada.jpg" data-zoom-caption="Hangar de madera de 1920 · Museo Aeronáutico de Maracay">
+          <img decoding="async" src="img/hangar-fachada.jpg" alt="Hangar de madera construido en 1920" loading="lazy">
+        </figure>
+        <div class="lugar__body">
+          <h3 class="lugar__title">El Hangar de 1920</h3>
+          <p class="lugar__text">Adquirido en Europa para resguardar a los primeros <strong>Caudron G-3</strong>, fue el primer hangar construido en Venezuela. El arquitecto <strong>Guillermo Salas</strong> lo levantó en solo <strong>3,5 meses</strong> con estructura de madera, vigas Howell y zinc alemán. Se conserva tal como se construyó y es la razón de sus títulos patrimoniales.</p>
+          <ul class="lugar__list">
+            <li>Cuna de la Aviación Militar Venezolana (10/12/1920).</li>
+            <li>Sede del museo desde su fundación (10/12/1963).</li>
+            <li>Cinco títulos patrimoniales, entre ellos Plaza Monumento Nacional.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="lugar">
+        <figure class="lugar__media zoomable" data-zoom-src="img/m-monumento-aeronave.jpg" data-zoom-caption="Aeronave histórica sobre pedestal · Museo Aeronáutico de Maracay">
+          <img decoding="async" src="img/m-monumento-aeronave.jpg" alt="Aeronave histórica exhibida sobre un pedestal" loading="lazy">
+        </figure>
+        <div class="lugar__body">
+          <h3 class="lugar__title">Aeronaves en pedestal</h3>
+          <p class="lugar__text">Como en los grandes museos aeronáuticos del mundo, varias aeronaves se exhiben <strong>elevadas sobre pedestales</strong>, a manera de monumento. Así los visitantes pueden rodearlas y verlas desde todos los ángulos, y quedan protegidas del deterioro del suelo.</p>
+          <ul class="lugar__list">
+            <li>Son piezas de valor histórico que ya no vuelan.</li>
+            <li>Funcionan como hitos dentro del recorrido del museo.</li>
+            <li>Se restauran y pintan con sus libreas originales.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="lugar">
+        <figure class="lugar__media zoomable" data-zoom-src="img/m-portada.jpg" data-zoom-caption="Aeronaves de la Aviación Militar Venezolana en vuelo">
+          <img decoding="async" src="img/m-portada.jpg" alt="Aeronaves de la Aviación Militar Venezolana en vuelo" loading="lazy">
+        </figure>
+        <div class="lugar__body">
+          <h3 class="lugar__title">Cuna de la Aviación Venezolana</h3>
+          <p class="lugar__text">Maracay ostenta ese título desde el <strong>10 de diciembre de 1920</strong>. Los vuelos de exhibición de <strong>1912</strong> motivaron que la primera escuela aeronáutica del país se estableciera aquí, en el primer campo de aviación militar y civil de Venezuela.</p>
+          <ul class="lugar__list">
+            <li>1912 — primeros vuelos de exhibición en Maracay.</li>
+            <li>1920 — Escuela de Aviación Militar e inicio de la aviación militar.</li>
+            <li>1963 — el aeropuerto Florencio Gómez se convierte en museo.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PARTES DE UNA AERONAVE
+       ============================================ -->
+  <section class="section partes" id="partes">
+    <span class="section__label">Para Aprender</span>
+    <h2 class="section__title">Partes de una Aeronave</h2>
+    <p class="section__desc">Durante el recorrido, el guía explica las partes principales de un avión. Esta es la misma lámina que se usa en la visita guiada.</p>
+
+    <figure class="partes__figure zoomable" data-zoom-src="img/m-parte-aeronave.jpg" data-zoom-caption="Lámina didáctica: partes principales de una aeronave">
+      <img decoding="async" src="img/m-parte-aeronave.jpg" alt="Diagrama con las partes principales de una aeronave" loading="lazy">
     </figure>
 
-    <div class="monumento-cards">
-      <div class="monumento-card">
-        <div class="monumento-card__icon">🎖️</div>
-        <div>
-          <h4>Tte. Vicente Landaeta Gil y Sgto. Arturo Betancourt</h4>
-          <p>Primeros aviadores militares venezolanos fallecidos en cumplimiento del deber en accidente aéreo, honrados con veneración histórica.</p>
-        </div>
+    <div class="partes__legend">
+      <div class="parte">
+        <span class="parte__name">Planos (alas)</span>
+        <span class="parte__desc">Generan la sustentación que mantiene el avión en el aire.</span>
       </div>
-
-      <div class="monumento-card">
-        <div class="monumento-card__icon">⚔️</div>
-        <div>
-          <h4>Carlos Meyer Baldó y Luis Camilo Ramírez Ribas</h4>
-          <p>Ases de la aviación venezolana que combatieron en los cielos europeos como héroes durante la Primera Guerra Mundial.</p>
-        </div>
+      <div class="parte">
+        <span class="parte__name">Cabina del piloto</span>
+        <span class="parte__desc">Desde aquí se gobierna la aeronave y se controlan sus sistemas.</span>
       </div>
-
-      <div class="monumento-card">
-        <div class="monumento-card__icon">🏛️</div>
-        <div>
-          <h4>Estatua Única del General Juan Vicente Gómez</h4>
-          <p>Reconocido como el padre de la aviación militar venezolana al fundar la Escuela en 1920. La magistral escultura, obra de Manuel de la Fuente y donada por la Gobernación de Aragua en 1995, constituye el único monumento al general en todo el territorio venezolano.</p>
-        </div>
+      <div class="parte">
+        <span class="parte__name">Motor y hélice</span>
+        <span class="parte__desc">Producen la fuerza que impulsa el avión hacia adelante.</span>
+      </div>
+      <div class="parte">
+        <span class="parte__name">Fuselaje</span>
+        <span class="parte__desc">Es el cuerpo del avión: une las alas, la cola y la cabina.</span>
+      </div>
+      <div class="parte">
+        <span class="parte__name">Estabilizadores</span>
+        <span class="parte__desc">Vertical y horizontal: dan estabilidad y control de dirección.</span>
+      </div>
+      <div class="parte">
+        <span class="parte__name">Tren de aterrizaje</span>
+        <span class="parte__desc">Las ruedas que sostienen el avión en tierra y durante el aterrizaje.</span>
       </div>
     </div>
   </section>
@@ -488,10 +1093,10 @@
     <h2 class="section__title">Patrimonio de la Aviación</h2>
 
     <figure class="reveal-figure">
-      <img
+      <img decoding="async"
         class="revealing-image"
-        src="img/hangar-fachada.jpg"
-        alt="Fachada del hangar histórico de madera construido en 1920"
+        src="img/hangar-1920.jpg"
+        alt="Hangar histórico de madera construido en 1920"
         loading="lazy"
       >
       <figcaption>El primer hangar construido en Venezuela (1920)</figcaption>
@@ -499,37 +1104,67 @@
 
     <div class="timeline">
       <div class="timeline__item">
+        <span class="timeline__year">1912</span>
+        <h3 class="timeline__heading">Los primeros vuelos</h3>
+        <p class="timeline__text">Se realizan en Maracay los primeros vuelos de exhibición. El acontecimiento motiva que la aviación quede definitivamente ligada a la ciudad y prepara el terreno para la primera escuela aeronáutica del país.</p>
+      </div>
+
+      <div class="timeline__item">
         <span class="timeline__year">1920</span>
         <h3 class="timeline__heading">Cuna de la Aviación Militar</h3>
-        <p class="timeline__text">El arquitecto Guillermo Salas construye en solo 3,5 meses el hangar original de madera con vigas Howell y zinc alemán. El 10 de diciembre se firma el acta de instalación de la primera Escuela de Aviación Militar de Venezuela en este mismo terreno.</p>
+        <p class="timeline__text">El arquitecto Guillermo Salas construye en 3,5 meses el hangar de madera con vigas Howell y zinc alemán, adquirido en Europa para los primeros Caudron G-3. El 10 de diciembre se firma el acta de instalación de la Escuela de Aviación Militar, fecha que se toma como aniversario de la aviación militar.</p>
+      </div>
+
+      <div class="timeline__item">
+        <span class="timeline__year">1948</span>
+        <h3 class="timeline__heading">Llegan los helicópteros</h3>
+        <p class="timeline__text">El Sikorsky S-51 “Dragonfly” se convierte en el primer helicóptero de la Aviación Militar Venezolana, cumpliendo enlace, búsqueda, salvamento y auxilio médico hasta 1959.</p>
+      </div>
+
+      <div class="timeline__item">
+        <span class="timeline__year">1950</span>
+        <h3 class="timeline__heading">El primer jet de Latinoamérica</h3>
+        <p class="timeline__text">Con la llegada de los De Havilland Vampire, Venezuela se convierte en el primer país de Latinoamérica en emplear aviones de caza a reacción. En 1952 se completa la dotación de 24 y se activa el Escuadrón de Caza N.º 35.</p>
+      </div>
+
+      <div class="timeline__item">
+        <span class="timeline__year">1955</span>
+        <h3 class="timeline__heading">La barrera del sonido</h3>
+        <p class="timeline__text">El 10 de diciembre, un F-86F Sabre cruza oficialmente por primera vez la barrera del sonido en Venezuela, en la Base Aérea de Palo Negro.</p>
       </div>
 
       <div class="timeline__item">
         <span class="timeline__year">1963</span>
         <h3 class="timeline__heading">Fundación del Museo</h3>
-        <p class="timeline__text">Por iniciativa visionaria del Cnel. (Av.) Luís Hernán Paredes, se aprueba la creación del museo en el antiguo Aeropuerto Florencio Gómez. El 10 de diciembre de 1963 es inaugurado oficialmente por el presidente Rómulo Betancourt.</p>
+        <p class="timeline__text">Por iniciativa del Cnel. (Av.) Luís Hernán Paredes se aprueba la creación del museo en el antiguo Aeropuerto Florencio Gómez, según la Resolución N.º A-183. El 10 de diciembre de 1963 lo inaugura el presidente Rómulo Betancourt.</p>
       </div>
 
       <figure class="reveal-figure">
-        <img
+        <img decoding="async"
           class="revealing-image"
-          src="img/caudron-g3.jpg"
+          src="img/m-caudron.jpg"
           alt="Caudron G-3 restaurado en el museo"
           loading="lazy"
         >
-        <figcaption>Caudron G-3: los primeros tres aviones de Venezuela</figcaption>
+        <figcaption>Caudron G-3: los primeros aviones de Venezuela</figcaption>
       </figure>
 
       <div class="timeline__item">
+        <span class="timeline__year">1972</span>
+        <h3 class="timeline__heading">La era de los CF-5 y T-2D</h3>
+        <p class="timeline__text">Llegan los cazas canadienses CF-5 y los entrenadores T-2D Buckeye, que formarán a las siguientes generaciones de pilotos de combate venezolanos.</p>
+      </div>
+
+      <div class="timeline__item">
         <span class="timeline__year">1983</span>
-        <h3 class="timeline__heading">Era Supersónica y F-16</h3>
-        <p class="timeline__text">Venezuela hace historia al convertirse en el primer país latinoamericano en operar el F-16 Fighting Falcon y cazas Mirage 50 modernizados, ejemplares que hoy engalanan la colección permanente del museo.</p>
+        <h3 class="timeline__heading">Era supersónica y F-16</h3>
+        <p class="timeline__text">El 16 de noviembre llegan los primeros F-16B: Venezuela es el primer país de Latinoamérica en operar el Fighting Falcon, junto a los Mirage 50 modernizados. Hoy es también el primer museo de la región en exhibir uno.</p>
       </div>
 
       <div class="timeline__item">
         <span class="timeline__year">Hoy</span>
-        <h3 class="timeline__heading">5 Títulos Patrimoniales y 56 Aeronaves</h3>
-        <p class="timeline__text">Con 56 aeronaves y miles de piezas históricas, el museo es el tercero más grande de toda Latinoamérica, consolidándose como Monumento Histórico Nacional y custodio del orgullo aéreo venezolano.</p>
+        <h3 class="timeline__heading">56 aeronaves y 5 títulos</h3>
+        <p class="timeline__text">Con 56 aeronaves en exposición, el museo es el tercero más grande de Latinoamérica —solo detrás de Brasil y Argentina— y custodio de cinco títulos patrimoniales, entre ellos Monumento Nacional.</p>
       </div>
     </div>
   </section>
@@ -546,7 +1181,7 @@
       <div class="curiosidad-item">
         <span class="curiosidad-item__num">01</span>
         <div>
-          <h4>El Hangar de los Caudron G-3</h4>
+          <h4>El hangar de los Caudron G-3</h4>
           <p>El hangar de madera fue adquirido en Europa en 1920 específicamente para albergar los tres primeros aviones militares de la patria: los biplanos franceses Caudron G-3.</p>
         </div>
       </div>
@@ -554,32 +1189,48 @@
       <div class="curiosidad-item">
         <span class="curiosidad-item__num">02</span>
         <div>
-          <h4>El Único Avión de la Colección que Vuela</h4>
-          <p>El museo alberga el <strong>KR-2S</strong>, construido artesanalmente por el Capitán de Navío Miguel Franchi (primer vuelo el 5 de diciembre de 2004). Es el único avión de toda la exhibición 100% operativo de vuelo.</p>
+          <h4>El único avión de la colección que vuela</h4>
+          <p>El <strong>KR-2S</strong>, construido artesanalmente por el Capitán de Navío Miguel Franchi en El Limón, voló por primera vez el 5 de diciembre de 2004. Es el único avión de toda la exhibición 100% operativo de vuelo.</p>
         </div>
       </div>
 
       <div class="curiosidad-item">
         <span class="curiosidad-item__num">03</span>
         <div>
-          <h4>El C-47 y la Antorcha Olímpica (1963)</h4>
-          <p>El Douglas C-47 "Skytrain" en exhibición voló a Cali, Colombia en 1963 portando la antorcha simbólica de los X Juegos Olímpicos Bolivarianos.</p>
+          <h4>El C-47 y la antorcha olímpica</h4>
+          <p>El Douglas C-47 “Skytrain” en exhibición voló a Cali, Colombia, el 20 de junio de 1963 portando la antorcha simbólica de los X Juegos Olímpicos.</p>
         </div>
       </div>
 
       <div class="curiosidad-item">
         <span class="curiosidad-item__num">04</span>
         <div>
-          <h4>El DC-3 de Aeropostal (1934)</h4>
-          <p>El legendario Douglas DC-3 (matrícula YV-C-AKE) rinde homenaje a la pionera Línea Aeropostal Venezolana, fundada originalmente en 1934 tras la nacionalización de la Compagnie Générale Aéropostale.</p>
+          <h4>La barrera del sonido, aquí mismo</h4>
+          <p>El 10 de diciembre de 1955, un F-86F Sabre cruzó oficialmente por primera vez la barrera del sonido en Venezuela, en la Base Aérea de Palo Negro. Ese avión es hoy pieza del museo.</p>
         </div>
       </div>
 
       <div class="curiosidad-item">
         <span class="curiosidad-item__num">05</span>
         <div>
-          <h4>Cuna de la Aviación Venezolana</h4>
-          <p>Desde el 10 de diciembre de 1920, Maracay ostenta con orgullo el título de "Cuna de la Aviación Venezolana", siendo el primer campo militar y civil de despegue en el país.</p>
+          <h4>Rescate en el Auyantepuy</h4>
+          <p>En 1970 los C-123 Provider del Escuadrón de Transporte N.º 2 participaron en la misión Auyantepuy, rescatando desde la meseta hasta Maracay el avión de Jimmy Ángel.</p>
+        </div>
+      </div>
+
+      <div class="curiosidad-item">
+        <span class="curiosidad-item__num">06</span>
+        <div>
+          <h4>El único monumento a Gómez en el país</h4>
+          <p>La estatua del general Juan Vicente Gómez, obra de Manuel de la Fuente donada por la Gobernación de Aragua en 1995, es la única erigida en todo el territorio venezolano. Está en el centro de la Plaza Monumento al Aviador.</p>
+        </div>
+      </div>
+
+      <div class="curiosidad-item">
+        <span class="curiosidad-item__num">07</span>
+        <div>
+          <h4>Solo cinco Hanriot en el mundo</h4>
+          <p>Además de la réplica “Tacarigua” construida por Romano Remiddi en Boca de Río, solo existen cinco ejemplares del Hanriot HD.1 en museos de todo el mundo.</p>
         </div>
       </div>
     </div>
@@ -589,7 +1240,7 @@
        INFORMACIÓN DE VISITA
        ============================================ -->
   <section class="section visita" id="visita">
-    <span class="section__label">Planifica</span>
+    <span class="section__label">Visítanos</span>
     <h2 class="section__title">Información de Visita</h2>
 
     <div class="info-cards">
@@ -658,7 +1309,15 @@
           <span>¿Cuántas aeronaves hay en exhibición?</span>
           <svg class="faq-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
-        <p class="faq-item__answer">El museo cuenta con 56 aeronaves en exposición estática, lo que lo sitúa como el tercer museo con mayor cantidad de aeronaves de toda Latinoamérica (solo por detrás de los museos aeroespaciales de Brasil y Argentina).</p>
+        <p class="faq-item__answer">El museo cuenta con 56 aeronaves en exposición estática, lo que lo sitúa como el tercer museo con mayor cantidad de aeronaves de toda Latinoamérica, solo por detrás de Brasil y Argentina.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-item__question">
+          <span>¿Por qué es único el F-16 del museo?</span>
+          <svg class="faq-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <p class="faq-item__answer">Venezuela fue el primer país de Latinoamérica en operar el F-16, en 1983, y este museo fue el primero de la región en exhibir uno. Sus pilotos se hicieron famosos en ejercicios internacionales como Red Flag y CRUZEX.</p>
       </details>
 
       <details class="faq-item">
@@ -666,7 +1325,7 @@
           <span>¿Se puede fotografiar dentro del museo?</span>
           <svg class="faq-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
-        <p class="faq-item__answer">Sí, está totalmente permitida la fotografía y video para uso personal y familiar en todas las áreas de hangares y patios al aire libre.</p>
+        <p class="faq-item__answer">Sí, está totalmente permitida la fotografía y el video para uso personal y familiar en todas las áreas de hangares y patios al aire libre.</p>
       </details>
 
       <details class="faq-item">
@@ -682,7 +1341,7 @@
           <span>¿Por qué es Monumento Histórico Nacional?</span>
           <svg class="faq-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
-        <p class="faq-item__answer">Ostenta 5 títulos patrimoniales (Nacional, Cultural, Arquitectónico, Museístico y Plaza Monumento Nacional) debido a que su hangar de madera de 1920 es el primer hangar erigido en Venezuela y el sitio exacto donde se firmó el acta de nacimiento de la Aviación Militar Venezolana.</p>
+        <p class="faq-item__answer">Ostenta 5 títulos patrimoniales —Patrimonio Nacional, Cultural Venezolano, Arquitectónico, Museístico de Estado Aragua y Plaza Monumento Nacional— porque su hangar de madera de 1920 es el primero erigido en Venezuela y el sitio exacto donde se firmó el acta de nacimiento de la Aviación Militar Venezolana.</p>
       </details>
     </div>
   </section>
@@ -691,7 +1350,7 @@
        FOOTER
        ============================================ -->
   <footer class="footer">
-    <img class="footer__emblem" src="img/escudo-museo.jpg" alt="Emblema del Museo Aeronáutico Cnel. (Av.) Luís Hernán Paredes">
+    <img decoding="async" class="footer__emblem" src="img/escudo-museo.jpg" alt="Emblema del Museo Aeronáutico Cnel. (Av.) Luís Hernán Paredes">
     <p class="footer__text">Museo Aeronáutico "Cnel. (Av.) Luís Hernán Paredes"<br>Av. Las Delicias c/c Av. 19 de Abril · Maracay, Estado Aragua</p>
     <p class="footer__tagline">Ven a conocer donde Venezuela aprendió a volar ✈️🇻🇪</p>
     <p class="footer__copy">&copy; 2026 Museo Aeronáutico de Maracay. Patrimonio Histórico y Cultural de Venezuela.</p>
@@ -708,23 +1367,24 @@
       </svg>
       <span>Museo</span>
     </a>
-    <a href="#galeria" class="bottom-nav__item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <rect x="3" y="3" width="18" height="18" rx="2"/>
-        <circle cx="8.5" cy="8.5" r="1.5"/>
-        <path d="M21 15l-5-5L5 21"/>
-      </svg>
-      <span>Espacios</span>
-    </a>
     <a href="#aeronaves" class="bottom-nav__item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
         <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
       </svg>
       <span>Aviones</span>
     </a>
-    <a href="#monumento" class="bottom-nav__item">
+    <a href="#coleccion" class="bottom-nav__item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        <rect x="3" y="4" width="18" height="4" rx="1"/>
+        <rect x="3" y="10" width="18" height="4" rx="1"/>
+        <rect x="3" y="16" width="18" height="4" rx="1"/>
+      </svg>
+      <span>Colección</span>
+    </a>
+    <a href="#monumentos" class="bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 3l3 5v13H9V8l3-5z"/>
+        <path d="M6 21h12M12 8v13"/>
       </svg>
       <span>Plaza</span>
     </a>
@@ -745,11 +1405,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
     <figure class="lightbox__figure">
-      <img class="lightbox__img" id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      <img decoding="async" class="lightbox__img" id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
       <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
     </figure>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

@@ -61,6 +61,13 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 20px;
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+}
+
+/* Visor de imágenes abierto: se bloquea el desplazamiento del fondo */
+html.lightbox-open {
+  overflow: hidden;
 }
 
 body {
@@ -72,7 +79,9 @@ body {
   max-width: var(--app-max);
   margin: 0 auto;
   padding-bottom: 104px;
-  overflow-x: hidden;
+  /* clip (no hidden): hidden convierte el body en contenedor de scroll propio
+     y eso congela las animaciones ligadas al scroll (view-timeline) */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -99,9 +108,9 @@ body, .section, .info-card, .stat, .faq-item, .patrimonio-box,
   justify-content: center;
   border-radius: 50%;
   border: 1px solid rgba(255,255,255,0.35);
-  background: rgba(15, 46, 79, 0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  /* Sin desenfoque: es fijo y se repinta en cada fotograma al desplazar.
+     El fondo casi opaco da el mismo contraste sin coste de composición. */
+  background: rgba(15, 46, 79, 0.86);
   color: #ffffff;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(0,0,0,0.28);
@@ -399,16 +408,13 @@ img {
   height: 52vw;
   max-height: 240px;
   scroll-snap-align: center;
-  scroll-snap-stop: always;
   position: relative;
   overflow: clip;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   transform-origin: center center;
-  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1),
-              opacity 0.25s cubic-bezier(0.2, 0.9, 0.3, 1),
-              box-shadow 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
   will-change: transform, opacity;
+  transition: box-shadow 0.3s ease;
 }
 
 /* Scroll-Driven Animation: Cover Flow Depth Focus (las demás se echan hacia atrás) */
@@ -435,19 +441,25 @@ img {
   }
 }
 
+/* Solo en modo respaldo (sin view-timeline), el JS marca la tarjeta centrada */
+.wc-slide.is-focused {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
 .wc-slide > img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  transition: transform 0.3s ease;
+  transform: scale(1.12);
 }
 
-/* Parallax: image slides across as it enters/exits the scrollport */
+/* Parallax compuesto en GPU: se anima transform (no object-position,
+   que obligaba a repintar la foto completa en cada frame) */
 @keyframes wc-parallax {
-  0%   { object-position: 100% 50%; }
-  100% { object-position: 0% 50%; }
+  from { transform: scale(1.12) translate3d(3.5%, 0, 0); }
+  to   { transform: scale(1.12) translate3d(-3.5%, 0, 0); }
 }
 
 @supports (animation-timeline: view()) {
@@ -516,13 +528,10 @@ img {
   flex: 0 0 min(366px, calc(100% - 48px));
   max-width: 366px;
   scroll-snap-align: center;
-  scroll-snap-stop: always;
   background: var(--color-surface);
   border-radius: var(--radius-lg);
   overflow: clip;
   box-shadow: var(--shadow-md);
-  transform: translateZ(0);
-  will-change: transform;
 }
 
 .card__image.wc-card-window {
@@ -537,10 +546,8 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 100% 50%;
+  object-position: 50% 50%;
   display: block;
-  will-change: object-position;
-  transform: translateZ(0);
 }
 
 .card__window-overlay {
@@ -562,9 +569,7 @@ img {
   font-size: 11px;
   font-weight: 600;
   color: #ffffff;
-  background: rgba(15, 39, 68, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(15, 39, 68, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.25);
   padding: 4px 10px;
   border-radius: 12px;
@@ -583,22 +588,7 @@ img {
   line-height: 1;
 }
 
-/* Scroll-Driven Animation: Window Carousel Parallax para Aeronaves */
-@supports (animation-timeline: view()) {
-  @keyframes wc-plane-parallax {
-    0% {
-      object-position: 100% 50%;
-    }
-    100% {
-      object-position: 0% 50%;
-    }
-  }
-
-  .wc-card-window__img {
-    animation: wc-plane-parallax linear both;
-    animation-timeline: view(x);
-  }
-}
+/* (El parallax del carrusel de portada vive en .wc-slide > img) */
 
 .card__body {
   padding: 14px 18px 16px;
@@ -810,10 +800,28 @@ img {
   animation-timeline: auto;
 }
 
+/* Red de seguridad: si el navegador no avanza las view-timelines,
+   el contenido se muestra completo en lugar de quedar translúcido */
+.sin-scroll-anim .timeline__item,
+.sin-scroll-anim .timeline__item::before,
+.sin-scroll-anim .revealing-image,
+.sin-scroll-anim .section__label,
+.sin-scroll-anim .section__title,
+.sin-scroll-anim .section__desc {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+
+.sin-scroll-anim .timeline::after {
+  animation: none !important;
+  transform: scaleY(1);
+}
+
 .timeline__item {
   position: relative;
   padding-bottom: 32px;
-  will-change: transform, opacity;
 }
 
 .timeline__item:last-child {
@@ -1108,32 +1116,18 @@ img {
   cursor: zoom-in;
 }
 
-.zoom-hint {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(15, 46, 79, 0.7);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  color: #fff;
-  pointer-events: none;
-}
-
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(6, 20, 36, 0.96);
+  /* Fondo prácticamente opaco: el desenfoque no aportaba nada visible
+     y obligaba a recomponer toda la pantalla al abrir. */
+  background: rgba(6, 20, 36, 0.99);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overscroll-behavior: contain;
   animation: lightbox-in 0.25s ease-out both;
 }
 
@@ -1429,10 +1423,10 @@ img {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.97);
+  /* Sin backdrop-filter: el fondo es casi opaco y el desenfoque se
+     repintaba en cada frame mientras se desplaza la página */
+  border: 1px solid rgba(255, 255, 255, 0.9);
   padding: 9px 6px;
   border-radius: 26px;
   box-shadow: 0 10px 30px rgba(15, 46, 79, 0.2), 0 2px 8px rgba(15, 46, 79, 0.08);
@@ -1467,7 +1461,7 @@ img {
 }
 
 [data-theme="dark"] .bottom-nav {
-  background: rgba(22, 35, 47, 0.94);
+  background: rgba(22, 35, 47, 0.97);
   border-color: rgba(143, 208, 255, 0.18);
 }
 
@@ -1506,25 +1500,26 @@ img {
 /* ===========================
    ANIMATIONS
    =========================== */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Encabezados de sección: aparecen al entrar en pantalla.
+   Antes se animaban una sola vez al cargar (fuera de pantalla), así que
+   el efecto nunca llegaba a verse. */
+@keyframes header-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.section__label,
-.section__title,
-.section__desc {
-  animation: fadeInUp 0.6s ease-out both;
+@supports (animation-timeline: view()) {
+  .section__label,
+  .section__title,
+  .section__desc {
+    animation: header-in linear both;
+    animation-timeline: view();
+    /* Antes terminaba en 'entry 100%', que en un título de 40 px dura
+       apenas 40 px de scroll: se veía como un salto. 'cover 35%' reparte
+       el fundido a lo largo de la subida del título por la pantalla. */
+    animation-range: entry 0% cover 35%;
+  }
 }
-
-.section__title { animation-delay: 0.1s; }
-.section__desc { animation-delay: 0.2s; }
 
 /* ===========================
    RESPONSIVE
@@ -1541,6 +1536,10 @@ img {
   .section__title { font-size: 23px; }
   .section__desc { font-size: 13px; }
   .wc-slide { height: 56vw; }
+  .window-carousel { margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px; }
+  .carousel { margin-left: -18px; margin-right: -18px; }
+  .carousel__track { padding-left: 18px; padding-right: 18px; }
+  .carousel__card { flex-basis: calc(100vw - 54px); }
   .stats { grid-template-columns: 1fr; gap: 8px; }
   .stat { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; }
   .stat__number { margin-bottom: 0; font-size: 22px; }
@@ -1624,5 +1623,385 @@ img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .animate-on-scroll { opacity: 1; transform: none; }
+  .animate-on-scroll { opacity: 1; transform: none; transition: none; }
+
+  /* Las animaciones ligadas al scroll se anulan por completo:
+     con duración reducida podrían quedarse en el primer fotograma */
+  .revealing-image,
+  .timeline__item,
+  .timeline__item::before,
+  .section__label,
+  .section__title,
+  .section__desc,
+  .wc-slide,
+  .wc-slide > img,
+  .wc-card-window__img {
+    animation: none !important;
+  }
+  .revealing-image,
+  .timeline__item,
+  .wc-slide {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .wc-slide > img,
+  .wc-card-window__img { transform: none !important; }
+  .timeline::after { animation: none !important; transform: scaleY(1); }
+  .wc-hint { animation: none !important; opacity: 1; }
+}
+
+/* ===========================
+   COLECCIÓN COMPLETA
+   =========================== */
+.coleccion { background: var(--color-surface); }
+.coleccion .section__label { background: var(--color-emblem-navy); }
+.monumentos .section__label { background: var(--color-emblem-olive); }
+.partes .section__label { background: var(--color-emblem-sky); }
+
+.collection-group { margin-bottom: 44px; }
+.collection-group:last-child { margin-bottom: 0; }
+
+.collection-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.collection-group__title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.2px;
+}
+
+.collection-group__count {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.plane-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.plane-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  overflow: clip;
+  box-shadow: var(--shadow-sm);
+}
+
+.plane-card__media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: clip;
+  background: #0f2744;
+}
+
+.plane-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.plane-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 62%, rgba(9, 26, 44, 0.55) 100%);
+  pointer-events: none;
+}
+
+.plane-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px 18px;
+}
+
+.plane-card__tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--color-emblem-sky);
+}
+
+[data-theme="dark"] .plane-card__tag { color: #7fc4ec; }
+
+.plane-card__name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.plane-card__text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.plane-card__specs {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-light);
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.plane-card__specs strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+@media (hover: hover) {
+  .plane-card:hover .plane-card__media img { transform: scale(1.045); }
+}
+
+.collection-subtitle {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 26px 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--color-accent-warm);
+}
+
+.plane-lines {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.plane-line {
+  padding: 14px 16px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+}
+
+.plane-line__name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 3px;
+}
+
+.plane-line__desc {
+  display: block;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+/* ===========================
+   PLAZAS Y MONUMENTOS
+   =========================== */
+.monumentos { background: var(--color-bg); }
+
+.lugares {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lugar {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  overflow: clip;
+  box-shadow: var(--shadow-sm);
+}
+
+.lugar__media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  background: #0f2744;
+}
+
+.lugar__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .lugar:hover .lugar__media img { transform: scale(1.04); }
+}
+
+.lugar__body { padding: 18px 20px 20px; }
+
+.lugar__title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.lugar__text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+}
+
+.lugar__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lugar__list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.lugar__list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-emblem-sky);
+}
+
+.lugar__list strong { color: var(--color-text); font-weight: 600; }
+
+/* ===========================
+   PARTES DE UNA AERONAVE
+   =========================== */
+.partes { background: var(--color-surface); }
+
+.partes__figure {
+  position: relative;
+  margin: 0 0 22px;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  background: #f4f6f8;
+  border: 1px solid var(--color-border-light);
+  overflow: clip;
+}
+
+.partes__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.partes__legend {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.parte {
+  padding: 12px 14px 12px 16px;
+  background: var(--color-bg);
+  border-left: 3px solid var(--color-emblem-sky);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.parte:nth-child(2n) { border-left-color: var(--color-emblem-olive); }
+.parte:nth-child(3n) { border-left-color: var(--color-accent-warm); }
+
+.parte__name {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 2px;
+}
+
+.parte__desc {
+  display: block;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+/* Las figuras ampliables necesitan contexto para el indicador */
+figure.zoomable { position: relative; }
+
+/* Retrato vertical: se ve la estatua completa sin recortarla */
+.reveal-figure--tall {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.reveal-figure--tall img {
+  height: auto;
+  max-height: 620px;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.lugar__media--top img { object-position: center 8%; }
+
+[data-theme="dark"] .coleccion .section__label,
+[data-theme="dark"] .patrimonio-tag:first-child { background: #1d4a74; }
+
+.zoomable:focus-visible {
+  outline: 2px solid var(--color-emblem-sky);
+  outline-offset: 3px;
+}
+
+/* ===========================
+   RESPONSIVE — BLOQUES NUEVOS
+   =========================== */
+@media (min-width: 600px) {
+  .plane-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .plane-card__name { font-size: 16px; }
+  .plane-lines { grid-template-columns: repeat(2, 1fr); }
+  .partes__legend { grid-template-columns: repeat(2, 1fr); }
+  .collection-group__title { font-size: 21px; }
+}
+
+@media (min-width: 1000px) {
+  .plane-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .plane-card__media { aspect-ratio: 4 / 3; }
+  .lugares { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .lugar { flex-direction: row; }
+  .lugar__media { flex: 0 0 42%; aspect-ratio: auto; }
+  .lugar__body { flex: 1; padding: 22px; }
+  .partes__legend { grid-template-columns: repeat(3, 1fr); }
+  .collection-group__title { font-size: 23px; }
 }

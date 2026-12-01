@@ -25,11 +25,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Seguir el sistema solo si el usuario no eligió manualmente
     if (window.matchMedia) {
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const onSchemeChange = (e) => {
         let saved = null;
         try { saved = localStorage.getItem('museo-tema'); } catch (err) {}
         if (!saved) applyTheme(e.matches ? 'dark' : 'light');
-      });
+      };
+      if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSchemeChange);
+      else if (darkQuery.addListener) darkQuery.addListener(onSchemeChange);
     }
   }
 
@@ -43,6 +46,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = Array.from(track.querySelectorAll('.carousel__card'));
     const totalCards = cards.length;
     let currentIndex = 0;
+    let centers = []; // centros de cada tarjeta, medidos en el espacio de scroll
+
+    // Medir una sola vez (y al cambiar el tamaño): leer la geometría de
+    // todas las tarjetas en cada frame de scroll provoca recálculo de
+    // layout y tirones al deslizar.
+    const measureCards = () => {
+      const trackRect = track.getBoundingClientRect();
+      centers = cards.map((card) => {
+        const rect = card.getBoundingClientRect();
+        return rect.left - trackRect.left + track.scrollLeft + rect.width / 2;
+      });
+    };
 
     cards.forEach((_, i) => {
       const dot = document.createElement('button');
@@ -66,48 +81,35 @@ document.addEventListener('DOMContentLoaded', () => {
       if (index < 0) index = 0;
       if (index >= totalCards) index = totalCards - 1;
       currentIndex = index;
-      const card = cards[index];
-      const trackRect = track.getBoundingClientRect();
-      const cardRect = card.getBoundingClientRect();
-      const delta = cardRect.left - trackRect.left - (trackRect.width - cardRect.width) / 2;
-      track.scrollTo({ left: track.scrollLeft + delta, behavior: 'smooth' });
+      if (!centers.length) measureCards();
+      track.scrollTo({
+        left: centers[index] - track.clientWidth / 2,
+        behavior: 'smooth'
+      });
       updateDots(index);
     }
 
-    // Actualización fluida a 60/120fps con requestAnimationFrame durante el deslizamiento con el dedo
     let trackTicking = false;
     const onTrackScroll = () => {
-      const trackRect = track.getBoundingClientRect();
-      const viewportCenter = trackRect.left + trackRect.width / 2;
+      trackTicking = false;
+      if (!centers.length) return;
+
+      const center = track.scrollLeft + track.clientWidth / 2;
       let closestIndex = 0;
       let closestDistance = Infinity;
 
-      cards.forEach((card, i) => {
-        const cardRect = card.getBoundingClientRect();
-        const cardCenter = cardRect.left + cardRect.width / 2;
-        const distance = Math.abs(viewportCenter - cardCenter);
+      for (let i = 0; i < centers.length; i += 1) {
+        const distance = Math.abs(center - centers[i]);
         if (distance < closestDistance) {
           closestDistance = distance;
           closestIndex = i;
         }
-
-        // Parallax fluido para navegadores sin scroll-timeline
-        if (!supportsScrollTimeline) {
-          const img = card.querySelector('.wc-card-window__img');
-          if (img) {
-            const offset = (cardCenter - viewportCenter) / trackRect.width;
-            const clamped = Math.max(-1, Math.min(1, offset));
-            const pos = 50 + clamped * 45;
-            img.style.objectPosition = `${pos.toFixed(1)}% 50%`;
-          }
-        }
-      });
+      }
 
       if (closestIndex !== currentIndex) {
         currentIndex = closestIndex;
         updateDots(closestIndex);
       }
-      trackTicking = false;
     };
 
     track.addEventListener('scroll', () => {
@@ -116,8 +118,24 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(onTrackScroll);
       }
     }, { passive: true });
-    window.addEventListener('resize', onTrackScroll, { passive: true });
+
+    let trackResizeTicking = false;
+    window.addEventListener('resize', () => {
+      if (trackResizeTicking) return;
+      trackResizeTicking = true;
+      requestAnimationFrame(() => {
+        trackResizeTicking = false;
+        measureCards();
+        onTrackScroll();
+      });
+    }, { passive: true });
+
+    measureCards();
     onTrackScroll();
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measureCards).catch(() => {});
+    }
 
     // Navegación con teclado
     track.addEventListener('keydown', (e) => {
@@ -128,63 +146,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =====================================================
-  // RECORRE EL MUSEO — Cover Flow / Enfoque con profundidad 3D
+  // RECORRE EL MUSEO — Cover Flow / profundidad 3D
+  // -----------------------------------------------------
+  // Con soporte de view-timeline el efecto lo resuelve el CSS, en el
+  // compositor y sin JavaScript por frame. El JS solo actúa de respaldo.
   // =====================================================
   const wc = document.getElementById('windowCarousel');
+
   if (wc) {
     const slides = Array.from(wc.querySelectorAll('.wc-slide'));
-
-    let wcTicking = false;
-    const updateCoverFlow = () => {
-      const wcRect = wc.getBoundingClientRect();
-      const viewportCenter = wcRect.left + wcRect.width / 2;
-
-      slides.forEach((slide) => {
-        const rect = slide.getBoundingClientRect();
-        const slideCenter = rect.left + rect.width / 2;
-        // Distancia normalizada al centro (0 = perfectamente centrado)
-        const distFromCenter = Math.abs(slideCenter - viewportCenter);
-        const maxDist = wcRect.width * 0.75;
-        const normalized = Math.min(1, distFromCenter / maxDist); // 0 (centro) a 1 (lejos)
-        const focusFactor = 1 - normalized; // 1 (centro) a 0 (lejos)
-
-        // Las imágenes que no están enfocadas se echan un poco para atrás (Cover Flow)
-        const scale = 0.85 + (0.17 * focusFactor); // 0.85 cuando está atrás, 1.02 cuando está enfocada
-        const opacity = 0.55 + (0.45 * focusFactor); // 0.55 atrás, 1.0 enfocada
-        const zIndex = Math.round(focusFactor * 20);
-
-        slide.style.transform = `scale(${scale.toFixed(3)}) translateZ(0)`;
-        slide.style.opacity = opacity.toFixed(3);
-        slide.style.zIndex = zIndex;
-
-        if (focusFactor > 0.85) {
-          slide.style.boxShadow = '0 16px 36px rgba(0, 0, 0, 0.28)';
-        } else {
-          slide.style.boxShadow = '0 4px 14px rgba(0, 0, 0, 0.1)';
-        }
-
-        // Parallax interno de la ventana (para navegadores sin view-timeline)
-        if (!supportsScrollTimeline) {
-          const img = slide.querySelector('img');
-          if (img) {
-            const offset = (slideCenter - viewportCenter) / wcRect.width;
-            const clamped = Math.max(-1, Math.min(1, offset));
-            const pos = 50 + clamped * 45;
-            img.style.objectPosition = `${pos.toFixed(1)}% 50%`;
-          }
-        }
-      });
-      wcTicking = false;
-    };
-
-    wc.addEventListener('scroll', () => {
-      if (!wcTicking) {
-        wcTicking = true;
-        requestAnimationFrame(updateCoverFlow);
-      }
-    }, { passive: true });
-    window.addEventListener('resize', updateCoverFlow, { passive: true });
-    updateCoverFlow();
 
     // Indicador: ocultar la pista cuando el usuario ya deslizó
     const hint = document.querySelector('.wc-hint');
@@ -192,6 +162,68 @@ document.addEventListener('DOMContentLoaded', () => {
       wc.addEventListener('scroll', () => {
         if (wc.scrollLeft > 20) hint.style.opacity = '0';
       }, { passive: true, once: true });
+    }
+
+    if (!supportsScrollTimeline) {
+      let centers = [];
+
+      const measureSlides = () => {
+        const wcRect = wc.getBoundingClientRect();
+        centers = slides.map((slide) => {
+          const rect = slide.getBoundingClientRect();
+          return rect.left - wcRect.left + wc.scrollLeft + rect.width / 2;
+        });
+      };
+
+      let wcTicking = false;
+      const updateCoverFlow = () => {
+        wcTicking = false;
+        if (!centers.length) return;
+
+        const center = wc.scrollLeft + wc.clientWidth / 2;
+        const maxDist = wc.clientWidth * 0.75;
+
+        for (let i = 0; i < slides.length; i += 1) {
+          const distance = Math.abs(centers[i] - center);
+          if (distance > wc.clientWidth * 1.5) continue; // ni se toca
+
+          const focus = 1 - Math.min(1, distance / maxDist);
+          const slide = slides[i];
+
+          slide.style.transform = `scale(${(0.85 + 0.17 * focus).toFixed(3)})`;
+          slide.style.opacity = (0.55 + 0.45 * focus).toFixed(3);
+          slide.style.zIndex = String(Math.round(focus * 20));
+          slide.classList.toggle('is-focused', focus > 0.85);
+
+          const img = slide.querySelector('img');
+          if (img) {
+            const offset = Math.max(-1, Math.min(1, (centers[i] - center) / wc.clientWidth));
+            img.style.transform =
+              `scale(1.12) translate3d(${(offset * 3.5).toFixed(2)}%, 0, 0)`;
+          }
+        }
+      };
+
+      wc.addEventListener('scroll', () => {
+        if (!wcTicking) {
+          wcTicking = true;
+          requestAnimationFrame(updateCoverFlow);
+        }
+      }, { passive: true });
+
+      let wcResizeTicking = false;
+      window.addEventListener('resize', () => {
+        if (wcResizeTicking) return;
+        wcResizeTicking = true;
+        requestAnimationFrame(() => {
+          wcResizeTicking = false;
+          measureSlides();
+          updateCoverFlow();
+        });
+      }, { passive: true });
+
+      measureSlides();
+      updateCoverFlow();
     }
   }
 
@@ -227,28 +259,52 @@ document.addEventListener('DOMContentLoaded', () => {
   // =====================================================
   const navItems = Array.from(document.querySelectorAll('.bottom-nav__item'));
   const sections = Array.from(document.querySelectorAll('.section'));
-
+  let sectionTops = [];
+  let activeSectionId = '';
   let navTicking = false;
-  function updateActiveNav() {
-    const scrollPos = window.scrollY + window.innerHeight * 0.35;
-    let currentId = sections.length ? sections[0].id : '';
 
-    sections.forEach((section) => {
-      if (scrollPos >= section.offsetTop) currentId = section.id;
-    });
+  // Las posiciones se miden una vez (y al redimensionar): leer
+  // offsetTop de 10 secciones en cada frame fuerza recálculo de layout.
+  const measureSections = () => {
+    sectionTops = sections.map((section) => section.getBoundingClientRect().top + window.scrollY);
+  };
+
+  const updateActiveNav = () => {
+    navTicking = false;
+    if (!sections.length) return;
+
+    const scrollPos = window.scrollY + window.innerHeight * 0.35;
+    let index = 0;
+    for (let i = 0; i < sectionTops.length; i += 1) {
+      if (scrollPos >= sectionTops[i]) index = i;
+    }
+
+    const id = sections[index].id;
+    if (id === activeSectionId) return; // sin cambios: no se toca el DOM
+    activeSectionId = id;
 
     navItems.forEach((item) => {
-      item.classList.toggle('is-active', item.getAttribute('href') === `#${currentId}`);
+      item.classList.toggle('is-active', item.getAttribute('href') === `#${id}`);
     });
-    navTicking = false;
-  }
+  };
 
-  window.addEventListener('scroll', () => {
-    if (!navTicking) {
-      navTicking = true;
-      requestAnimationFrame(updateActiveNav);
-    }
+  const requestNavUpdate = () => {
+    if (navTicking) return;
+    navTicking = true;
+    requestAnimationFrame(updateActiveNav);
+  };
+
+  window.addEventListener('scroll', requestNavUpdate, { passive: true });
+  window.addEventListener('load', () => {
+    measureSections();
+    requestNavUpdate();
+  });
+  window.addEventListener('resize', () => {
+    measureSections();
+    requestNavUpdate();
   }, { passive: true });
+
+  measureSections();
   updateActiveNav();
 
   // =====================================================
@@ -266,7 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, observerOptions);
 
-    document.querySelectorAll('.info-card, .faq-item, .stat, .monumento-card, .curiosidad-item')
+    document.querySelectorAll('.info-card, .faq-item, .stat, .monumento-card, .curiosidad-item, .plane-card, .lugar, .parte, .plane-line')
       .forEach((el) => {
         el.classList.add('animate-on-scroll');
         contentObserver.observe(el);
@@ -315,6 +371,57 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =====================================================
+  // RED DE SEGURIDAD — animaciones ligadas al scroll
+  // Algunos navegadores anuncian soporte de view-timeline pero nunca
+  // avanzan la animación (contenedores embebidos). Se compara el
+  // progreso real antes y después de desplazarse: solo si no varió nada
+  // se muestra el contenido sin animación.
+  // =====================================================
+  if (supportsScrollTimeline && timelineItems.length) {
+    const scrollInicial = window.scrollY;
+    let referencia = null;
+    let comprobado = false;
+
+    const leerProgreso = (el) => {
+      const anims = el.getAnimations ? el.getAnimations() : [];
+      if (!anims.length || anims[0].currentTime == null) return null;
+      const t = parseFloat(String(anims[0].currentTime));
+      return Number.isFinite(t) ? t : null;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (comprobado) return;
+
+      if (!referencia) {
+        if (Math.abs(window.scrollY - scrollInicial) < 300) return;
+        const el = timelineItems.find((item) => {
+          const r = item.getBoundingClientRect();
+          return r.top < window.innerHeight * 0.55 && r.bottom > window.innerHeight * 0.45;
+        });
+        if (!el) return;
+        const t = leerProgreso(el);
+        // Solo sirve como referencia si está a mitad de recorrido
+        if (t === null || t <= 1 || t >= 99) return;
+        referencia = { el, t, y: window.scrollY };
+        return;
+      }
+
+      if (Math.abs(window.scrollY - referencia.y) < 250) return;
+
+      const t = leerProgreso(referencia.el);
+      if (t === null || t <= 1 || t >= 99) {
+        referencia = null; // se salió del rango medible: se reintenta luego
+        return;
+      }
+
+      comprobado = true;
+      if (Math.abs(t - referencia.t) < 0.5) {
+        document.documentElement.classList.add('sin-scroll-anim');
+      }
+    }, { passive: true });
+  }
+
+  // =====================================================
   // VISOR DE IMÁGENES A PANTALLA COMPLETA (LIGHTBOX)
   // =====================================================
   const lightbox = document.getElementById('lightbox');
@@ -323,28 +430,52 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxClose = document.getElementById('lightboxClose');
 
   if (lightbox && lightboxImg && lightboxClose) {
-    const openLightbox = (src, caption, alt) => {
+    let lastTrigger = null;
+    const PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+    const openLightbox = (src, caption, alt, trigger) => {
+      lastTrigger = trigger || null;
+      lightboxImg.decoding = 'async';
       lightboxImg.src = src;
       lightboxImg.alt = alt || '';
       lightboxCaption.textContent = caption || '';
       lightbox.hidden = false;
-      document.body.style.overflow = 'hidden';
-      lightboxClose.focus();
+      // Bloquear el desplazamiento del fondo sin crear un contenedor de
+      // scroll en el body (eso congelaría las animaciones de scroll)
+      document.documentElement.classList.add('lightbox-open');
+      lightboxClose.focus({ preventScroll: true });
     };
 
     const closeLightbox = () => {
       lightbox.hidden = true;
-      lightboxImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-      document.body.style.overflow = '';
+      lightboxImg.src = PLACEHOLDER;
+      document.documentElement.classList.remove('lightbox-open');
+      if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+      lastTrigger = null;
     };
 
     document.querySelectorAll('[data-zoom-src]').forEach((el) => {
-      el.addEventListener('click', () => {
+      const open = () => {
         openLightbox(
           el.getAttribute('data-zoom-src'),
           el.getAttribute('data-zoom-caption'),
-          el.querySelector('img')?.alt || ''
+          el.querySelector('img')?.alt || '',
+          el
         );
+      };
+
+      // Accesible también con teclado
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label',
+        `Ampliar imagen: ${el.getAttribute('data-zoom-caption') || ''}`.trim());
+
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
       });
     });
 
